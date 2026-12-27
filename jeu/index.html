@@ -395,7 +395,9 @@ const jingle=n=>{const s=[523,659,784,1047,1319,1568,2093];for(let i=0;i<n;i++)b
 let tab='tickets',card=null,mode='card',bet=.1,busy=false,auto=0,streak=0,sinceDone=0;
 const btn=(html,cls,fn,off)=>{const b=document.createElement('button');b.className=cls;b.innerHTML=html;b.onclick=e=>{if(e.detail)b.blur();audio();if(b.getAttribute('aria-disabled')!=='true')fn()};if(off)b.setAttribute('aria-disabled','true');return b};
 const gate2=(b,f)=>{if(!f())b.setAttribute('aria-disabled','true');return b};
-const watch=[]; // boutons dont l'état dépend de la bourse
+const watch=[];
+// affiche le jeu ou le ticket qui correspond à l'onglet ; rappelé à chaque image tant que la scène est occupée
+function sync(){const w=tab==='jeux'?S.game:GM[mode]?'card':mode;if(w===mode)return true;if(busy)return false;if(S.pend)cash();setMode(w);if(w==='sport'&&!sportA)board();acts();return true} // boutons dont l'état dépend de la bourse
 const gate=(b,f)=>{watch.push([b,f]);b.setAttribute('aria-disabled',f()?'false':'true');return b};
 const open=t=>S.stars>0&&t.p<=25||S.run>=t.need;
 let shown='';
@@ -411,7 +413,7 @@ function panel(){
   const g=starGain();const b=btn(`<span><h3>Vendre le kiosque${S.stars?' · '+S.stars+' étoiles':''}</h3><small>${g?`Repartir de zéro avec ${g} étoile${g>1?'s':''} de plus. Chaque étoile : revenus fixes +10 % pour toujours. Album et pièces sont conservés.`:'Disponible à 100 k gagnés. Chaque étoile : revenus fixes +10 % pour toujours.'}</small></span><span class="pr">${g?'+'+g:fmt(S.run/1000)+' / 100 k'}</span>`,'t u',()=>ask());P.append(gate(b,()=>starGain()>0));}
  if(tab==='album'){const n=Object.keys(S.alb).length;const tot=T.reduce((a,t)=>a+RAR.filter((_,k)=>has(t,k)).length,0);para(`${n} sur ${tot} trouvées, soit revenus fixes +${n} %. Touchez une carte pour l’admirer.`);T.forEach((t,i)=>{if(!open(t)&&!RAR.some((_,k)=>S.alb[t.id+k]))return;const d=document.createElement('div');d.className='al';d.style.cssText='';const h=document.createElement('h3');h.textContent=open(t)||1?t.n:'';const box=document.createElement('section');box.className='al';box.append(h);ORD.forEach(k=>{if(!has(t,k))return;const r=RAR[k],got=S.alb[t.id+k];let e;if(got){e=btn('','r'+k,()=>show(i,k));e.append(thumb(t));e.setAttribute('aria-label',t.n+' '+r.n)}else{e=document.createElement('div');e.innerHTML='<b class="num" style="font-size:20px;color:var(--mut)">?</b>'}const s=document.createElement('span');s.textContent=r.s||r.n;e.append(s);box.append(e)});P.append(box)})}
  if(tab==='jeux'){const G=S.game,INFO={wheel:'Douze cases, de ×0 à ×3. En moyenne, la roue rend 96 % de la mise.',roul:'Trente-sept numéros. Rouge, noir, pair et impair paient ×2, le zéro ×36. Elle rend 97 % en moyenne.',slot:'Cinq lignes : trois rangées et deux diagonales. En moyenne, la machine rend 92 % de la mise.',sport:'Clubs imaginaires. Choisissez un ou plusieurs résultats : les cotes se multiplient, mais tout doit passer.'};
-  seg(Object.entries(GM),G,v=>{if(busy)return;S.game=v;if(!S.pend)setMode(v);if(v==='sport'&&!sportA)board()});P.lastChild.classList.add('duo');if(G==='loto'){lpanel(P,para,seg);P.scrollTop=y;return}para(INFO[G]);
+  seg(Object.entries(GM),G,v=>{S.game=v;if(!sync())toast('Affichage dès la fin de la partie en cours.')});P.lastChild.classList.add('duo');if(G==='loto'){lpanel(P,para,seg);P.scrollTop=y;return}para(INFO[G]);
   if(G==='roul'){seg(Object.entries(RB).map(([k,v])=>[k,v[0]]),rbet,v=>rbet=v);P.lastChild.classList.add('rl')}
   if(G==='sport')fix.forEach((f,m)=>{const d=document.createElement('div');d.className='fx';const h=document.createElement('h3');h.innerHTML=`<i style="background:${f.h[1]}"></i>${f.h[0]}<span>contre</span><i style="background:${f.a[1]}"></i>${f.a[0]}`;d.append(h);const w=document.createElement('div');w.className='bet';['1','Nul','2'].forEach((n,c)=>{const on=picks[m]===c,b=btn(`${n} <b>${cote(f.o[c])}</b>`,'b'+(on?' y':''),()=>{if(busy)return;if(on)delete picks[m];else picks[m]=c;panel()});b.setAttribute('aria-label',pname(f,c)+', cote '+cote(f.o[c]));w.append(b)});d.append(w);P.append(d)});
   const BS=G==='wheel'?[.05,.1,.25,.5]:[.01,.05,.1,.25];if(!BS.includes(bet))bet=.1;seg(BS.map(v=>[v,v*100+' %']),bet,v=>bet=v);
@@ -419,7 +421,7 @@ function panel(){
   if(G==='sport'&&np)para('Gain possible : '+fmt(Math.floor(Math.max(1,Math.floor(S.m*bet))*odds()))+' '+U(2)+'.');
   if(G==='slot'){const d=document.createElement('div');d.className='pay';SL.slice().reverse().forEach(o=>{const e=document.createElement('span');if(o.s==='piece'){const m=new Image();m.src=icon(SK[0]);m.alt='Pièce';e.append(m)}else{const c=canv(72,72);sym(c.getContext('2d'),o.s,36,36,31);e.append(c)}e.append('×'+o.x);d.append(e)});P.append(d);para('Gain pour trois symboles identiques sur une ligne, en multiple de la mise.')}}
  P.scrollTop=y;shown=T.map(open).join()+(starGain())}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=e=>{if(e.detail)b.blur();audio();if(tab!==b.id.slice(4))$('panel').scrollTop=0;tab=b.id.slice(4);if(!busy&&!S.pend){if(tab==='jeux')setMode(S.game);else if(GM[mode])setMode('card')};panel();acts()});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=e=>{if(e.detail)b.blur();audio();if(tab!==b.id.slice(4))$('panel').scrollTop=0;tab=b.id.slice(4);if(!sync()&&busy)toast('Affichage dès la fin de la partie en cours.');panel();acts()});
 let sure=false;const ask=()=>{sure=true;acts()};
 function acts(){
  const A=$('acts');A.textContent='';A.className=GM[mode]&&!sure?'top':'';const say=s=>{const p=document.createElement('p');p.innerHTML='<span>'+s+'</span>';A.append(p)};
@@ -442,7 +444,7 @@ const pop=s=>{const p=$('pop');p.textContent=s;p.classList.remove('go');void p.o
 const win=(s,n)=>{pop(s);jingle(3+n);burst(18+n*22);if(n>2&&!calm)shake=.25};
 function cash(){if(!S.pend)return;const n=S.pend;S.pend=0;earn(n);beep(1319,0,.1);beep(1760,.08,.25);streak=0;burst(10);save();if(card)card.lost=card.wins=0;setMode('card');panel();acts()}
 const cst=t=>S.qty===10?Math.ceil(t.p*9.6):t.p,can=t=>open(t)&&(S.m>=cst(t)||t.p===1&&S.m<1);
-function buy(i){const t=T[i];if(busy||!can(t))return;if(S.book){pop('Carnet en cours');beep(220,0,.12,.06);return}if(busyCard())return;const free=S.m<1&&!S.pend;if(S.pend)cash();
+function buy(i){const t=T[i];if(busy||!can(t))return;if(tab==='jeux'){tab='tickets';sync()}if(S.book){pop('Carnet en cours');beep(220,0,.12,.06);return}if(busyCard())return;const free=S.m<1&&!S.pend;if(S.pend)cash();
  const c=free?0:cst(t),book=S.qty===10&&!free,all=book&&S.all&&t.mode!=='lagon';S.m-=c;S.jack+=c*.04;S.last=i;S.n+=book?10:1;if(book&&!all)S.book={id:t.id,left:9};
  setMode('card');deal(i,0,free,all);save();panel();acts()}
 function fromBook(){const b=S.book,i=T.findIndex(t=>t.id===b.id);if(--b.left<1)S.book=null;S.last=i;setMode('card');deal(i,0,0,0,1);save();panel();acts()}
@@ -778,8 +780,9 @@ function clean(o){const f=fresh();for(const k of['m','run','stars','rente','jack
 /* éventail de tickets derrière le titre */
 function makeFan(){if(fanG){fanG.visible=true;return}fanG=new TH.Group();scene.add(fanG);fan=[['bingo',0],['sept',4],['mots',0],['pirate',5],['prisme',3],['phare',7],['trefle',2]].map(([id,r],i)=>{const t=T.find(x=>x.id===id),m=new TH.Mesh(cardG.mesh.geometry,cardM.clone()),u=m.material.uniforms,mk=c=>{const x=new TH.CanvasTexture(c);x.colorSpace=TH.NoColorSpace;x.anisotropy=8;return x};const f=S.first;S.first=0;u.tA.value=mk(artwork(t,roll(t),r));S.first=f;u.tF.value=mk(foil(t));u.uR.value=r;u.uA.value.set(t.w/286,t.h/286);u.uDim.value=u.uGlow.value=0;m.scale.set(t.w/286,t.h/286,1);fanG.add(m);return m});fanC=new TH.Mesh(new TH.CylinderGeometry(.62,.62,.1,72),[metal.edge,metal.face,metal.pile]);fanC.rotation.order='YXZ';fanG.add(fanC)}
 let fanC=null,fx=0,fy=0;
+function warm(){const G=[wheel,slot,roul,sport,loto,flip];board();lboard();G.forEach(g=>{g.visible=true;g.position.set(0,2,1.4)});const c=cardG.visible;cardG.visible=shC.visible=shF.visible=false;scene.traverse(o=>{if(o.material&&o.material.map)ren.initTexture(o.material.map)});cam.position.set(0,2.9,7.2);cam.lookAt(0,1.8,0);ren.render(scene,cam);cardG.visible=c;G.forEach(g=>g.visible=false)}
 function menuTick(dt,t){for(const g of[cardG,flip,wheel,slot,roul,sport,loto,shC,shF,coinTool])g.visible=false;pool.forEach(m=>m.visible=false);const wide=cam.aspect>1.15,vh=4.08,s=wide?Math.min(.9,cam.aspect*.48):Math.min(.7,vh*cam.aspect/6.6);fx+=((ptr.in?ptr.x:Math.sin(t*.5)*.6)*.3-fx)*Math.min(1,dt*4);fy+=((ptr.in?ptr.y:Math.cos(t*.4)*.5)*.16-fy)*Math.min(1,dt*4);
- fanG.position.set(wide?cam.aspect*1.02:0,wide?2.1:3.05,1.9);fanG.scale.setScalar(s);fan.forEach((m,i)=>{const a=(3-i)*.17+Math.sin(t*.8+i)*.008,R=4.6;m.position.set(-Math.sin(a)*R,Math.cos(a)*R-R,i*.05-.3);m.rotation.set(-fy-.05,fx,a);m.material.uniforms.uT.value=t});fanC.position.set(0,-1.55,.75);fanC.rotation.set(PI/2,calm?.3:t*.9,0);
+ fanG.position.set(wide?cam.aspect*1.02:0,wide?2.1:3.05,1.9);fanG.scale.setScalar(s);fanG.rotation.set(-fy-.05,fx,0);fan.forEach((m,i)=>{const a=(3-i)*.17+Math.sin(t*.8+i)*.008,R=4.6;m.position.set(-Math.sin(a)*R,Math.cos(a)*R-R,i*.05-.3);m.rotation.set(0,0,a);m.material.uniforms.uT.value=t});fanC.position.set(0,-1.55,.75);fanC.rotation.set(PI/2,calm?.3:t*.9,0);
  cam.position.set(0,2.9,7.2);cam.lookAt(0,1.8,0);coinP.visible=parts.visible=false;ren.render(scene,cam)}
 /* contenu du guide */
 function GUIDE(){const th=t=>big=>{if(!big)return thumb(t);const c=canv(t.w/1.6|0,t.h/1.6|0),g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(printed(t),0,0,c.width,c.height);g.drawImage(foil(t),0,0,c.width,c.height);return c},sy=(...n)=>big=>{const k=big?200:64,c=canv(k*(big?n.length:1),k),g=c.getContext('2d');n.slice(0,big?9:1).forEach((s,i)=>sym(g,s,k*(i+.5),k/2,k*.42));return c},im=k=>()=>{const m=new Image();m.src=icon(SK[k]);m.alt='';return m};
@@ -824,12 +827,12 @@ if(APP)APP.onUpdate(()=>{majP=true;toast('Mise à jour prête. Elle s’installe
 let last=0,ui=0,sv=0;const K={card:0,coin:-1,wheel:-1,slot:-1,roul:-1,sport:-1,loto:-1};let tx=0,ty=0;
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!playing){if(fanG)menuTick(dt,now/1000)}else if(!paused){coinP.visible=parts.visible=true;tick(dt,now/1000)}}
 function tick(dt,t){
- const inc=income();if(inc)earn(inc*dt);
+ sync();const inc=income();if(inc)earn(inc*dt);
  $('money').textContent=fmt(S.m);
  if((ui+=dt)>.25){ui=0;if(market())panel();ldraw();$('rate').textContent=U(S.m)+(inc?'  +'+fmt1(inc)+' /s':'');watch.forEach(([b,f])=>{const v=f()?'false':'true';if(b.getAttribute('aria-disabled')!==v)b.setAttribute('aria-disabled',v)});if(shown!==T.map(open).join()+starGain())panel()}
  if((sv+=dt)>5){sv=0;save()}
  // glissement entre carte, pièce et roue
- for(const m of['card','coin','wheel','slot','roul','sport','loto']){const g={card:cardG,coin:flip,wheel,slot,roul,sport,loto}[m],on=mode===m;K[m]+=((on&&!Object.keys(K).some(o=>o!==m&&o!==mode&&K[o]>-.7)?0:-1)-K[m])*(1-Math.exp(-dt*(on?9:14)));g.visible=K[m]>-.97;g.position.set(0,(GM[m]?2:1.98)+K[m]*4.4,m==='wheel'?1.7:GM[m]?1.4:2.2)}
+ for(const m of['card','coin','wheel','slot','roul','sport','loto']){const g={card:cardG,coin:flip,wheel,slot,roul,sport,loto}[m],on=mode===m;K[m]+=((on&&!Object.keys(K).some(o=>o!==m&&o!==mode&&K[o]>-.7)?0:-1)-K[m])*(1-Math.exp(-dt*(on?13:20)));g.visible=K[m]>-.97;g.position.set(0,(GM[m]?2:1.98)+K[m]*4.4,m==='wheel'?1.7:GM[m]?1.4:2.2)}
  if(anim<1)anim=Math.min(1,anim+dt*(calm?9:1.9));const e=1-Math.pow(1-anim,3);
  const free=card&&card.done,amp=ptr.d&&!free?.06:free?.55:.3;const idle=!ptr.in||calm&&0;const gx=idle?Math.sin(t*.9)*.5:clamp(ptr.x*1.4,-1,1),gy=idle?Math.cos(t*.7)*.4:clamp(ptr.y,-1,1);tx+=(gx*amp-tx)*Math.min(1,dt*8);ty+=(-gy*amp*.7-ty)*Math.min(1,dt*8);
  cardG.rotation.set(-.1+ty,tx+(1-e)*PI*2,(1-e)*.6);cardG.position.x=(1-e)*4.5;cardG.scale.setScalar(fitS*(.3+.7*e));cardG.position.y+=zY-1.98+Math.sin(t*1.4)*.015;cardM.uniforms.uT.value=t;cardM.uniforms.uGlow.value*=Math.exp(-dt*3);
@@ -841,7 +844,7 @@ function tick(dt,t){
  if(card&&card.out){card.out+=dt*(card.fast?2.3:calm?2:1.15);const u=card.out;cardG.position.x+=u*u*3.4;cardG.position.y+=1.9*u-5.4*u*u;cardG.position.z+=u*.6;cardG.rotation.z-=u*4.2;cardG.rotation.x+=u*2.4;cardG.scale.multiplyScalar(Math.max(.05,1-u*.55));if(u>1.25)cardG.visible=false}
  {const dl=cardG.position.clone().sub(bp),bk=V(-.18*fitS,zY+.06+K.card*4.4-.14*fitS,2.2);pool.forEach((m,k)=>{m.visible=k<nb&&!!m.material.uniforms.tA.value&&(pk?cardG.visible:K.card>-.97);if(!m.visible)return;const n=k+1,w=T[card.i],a=w.w/286,b=w.h/286;m.material.uniforms.uT.value=t;m.material.uniforms.uGlow.value*=Math.exp(-dt*3);
   if(pk){const s2=sc0+(gr.s-sc0)*sp,o=V(n*.082,n*.078,-n*.09).multiplyScalar(sc0).applyEuler(cardG.rotation);m.position.copy(stk).add(o).lerp(gr(n),sp);m.position.addScaledVector(dl,1+n*.03);m.rotation.copy(cardG.rotation);m.scale.set(a*s2,b*s2,1)}
-  else{const s2=fitS*.9,o=V(n*.052,n*.05,-n*.06-.03).multiplyScalar(s2),q=new TH.Euler(-.1+ty*.6,tx*.6,0);o.applyEuler(q);m.position.copy(bk).add(o);m.rotation.copy(q);m.scale.set(a*s2,b*s2,1)}})}
+  else{const s2=fitS*.9,o=V(n*.052,n*.05,-n*.06-.03).multiplyScalar(s2),q=new TH.Euler(-.1+ty,tx,0);o.applyEuler(q);m.position.copy(bk).add(o);m.rotation.copy(q);m.scale.set(a*s2,b*s2,1)}})}
  shC.visible=cardG.visible&&!!card;if(shC.visible){const o=card.out||0,w=T[card.i],k=cardG.scale.x,a=Math.max(0,1-o*2.6)*e*e;shC.position.set(cardG.position.x*(1-o)-tx*.42+.03,cardG.position.y-.13+ty*.3-o*.5,1.88-(nb?nb*.095*cardG.scale.x*(1-sp):0)-Math.abs(Math.sin(tx))*w.w/572-Math.abs(Math.sin(ty-.1))*w.h/572);shC.rotation.z=cardG.rotation.z;shC.scale.set(w.w/286*k*Math.max(.05,Math.abs(Math.cos(cardG.rotation.y)))*1.03,w.h/286*k*1.03,1);shC.material.opacity=.36*a*(1-sp)}
  cardG.updateMatrixWorld(true);
  // main automatique
@@ -874,7 +877,7 @@ const fonts=Promise.race([Promise.all(['40px "Lilita One"','800 20px Figtree','7
 fonts.then(()=>{
  muteUI();
  try{if(!TH)throw 0;world()}catch(e){console.error(e);$('fail').hidden=false;$('fail').textContent='La 3D n’a pas pu démarrer. Activez l’accélération graphique (WebGL) du navigateur puis rechargez la page.';return}
- SK.forEach(icon);applyCfg();input();ready=true;mainMenu();requestAnimationFrame(frame);if(APP)APP.ready()});
+ SK.forEach(icon);applyCfg();input();warm();ready=true;mainMenu();requestAnimationFrame(frame);if(APP)APP.ready()});
 }
 </script>
 </body>
