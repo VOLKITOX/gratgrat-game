@@ -166,7 +166,7 @@ aside{background:var(--side);display:grid;grid-template-rows:minmax(0,1fr) auto;
 .al{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .al h3{grid-column:1/-1;margin-top:12px}
 .al button,.al div{position:relative;height:92px;border-radius:8px;background:var(--bg);display:grid;place-items:center;padding:6px 4px 21px;overflow:hidden}
-.al canvas{max-width:100%;max-height:62px;display:block}
+.al .on{outline:2px solid var(--ink);outline-offset:2px}.al canvas{max-width:100%;max-height:62px;display:block}
 .al span{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:13px;letter-spacing:-.02em;color:var(--mut)}
 .al .r1{background:linear-gradient(120deg,#d4dce0,#fff,#b4c1c7)}
 .al .r2{background:linear-gradient(120deg,#ffb9c8,#ffeeb0,#b5f5d8,#b3d9ff,#eec4ff)}
@@ -462,7 +462,7 @@ const btn=(html,cls,fn,off)=>{const b=document.createElement('button');b.classNa
 const gate2=(b,f)=>{if(!f())b.setAttribute('aria-disabled','true');return b};
 const watch=[];
 // affiche le jeu ou le ticket qui correspond à l'onglet ; rappelé à chaque image tant que la scène est occupée
-function sync(){const w=tab==='jeux'?S.game:mode==='coin'?'coin':'card';if(w===mode)return true;if(busy)return false;if(S.pend&&w!=='card')cash();setMode(w);if(w==='sport'&&!sportA)board();if(w==='plinko')pkBins();acts();return true}
+function sync(){const w=tab==='jeux'?S.game:tab==='album'?'album':mode==='coin'?'coin':'card';if(w===mode)return true;if(busy)return false;if(S.pend&&w!=='card')cash();setMode(w);if(w==='sport'&&!sportA)board();if(w==='plinko')pkBins();if(w==='album')albSet();acts();return true}
 const gate=(b,f)=>{watch.push([b,f]);b.setAttribute('aria-disabled',f()?'false':'true');return b};
 const open=t=>S.stars>0&&t.p<=25||S.run>=t.need;
 let shown='',asub='cartes';
@@ -476,7 +476,7 @@ function panel(){
  if(tab==='album'&&asub==='pieces'){para('La même bourse, une autre monnaie. Votre pièce change partout dans le jeu.');SK.forEach(k=>{const own=S.skins[k.id],on=S.skin===k.id;const b=btn(`<span class="im"><img alt="" src="${icon(k)}"></span><span><h3>${k.n[0].toUpperCase()+k.n.slice(1)}</h3><small>${k.m}</small></span><span class="pr">${on?'En main':own?'Choisir':fmt(k.p)}</span>`,'t coin',()=>{if(on)return;if(!own){if(S.m<k.p)return;S.m-=k.p;S.skins[k.id]=1;jingle(4)}S.skin=k.id;wear();save();panel();acts();burst(12)});P.append(own?b:gate(b,()=>S.m>=k.p))})}
  if(tab==='atelier'){UP.forEach(u=>{const l=lv(u.id),mx=l>=u.max;const b=btn(`<span><h3>${u.n}${l?' · niv. '+l:''}</h3><small>${u.d(l)}${mx?'':'<br><b>Ensuite : '+u.d(l+1)+'</b>'}</small></span><span class="pr">${mx?'Max':fmt(cost(u))}</span>`,'t u',()=>{if(S.m<cost(u))return;S.m-=cost(u);S.up[u.id]=l+1;jingle(3);if(u.id==='hand'&&!l)S.auto=1;save();panel();acts()});P.append(gate(b,()=>!mx&&S.m>=cost(u)))});
   const g=starGain();const b=btn(`<span><h3>Vendre le kiosque${S.stars?' · '+S.stars+' étoiles':''}</h3><small>${g?`Repartir de zéro avec ${g} étoile${g>1?'s':''} de plus. Chaque étoile : revenus fixes +10 % pour toujours. Album et pièces sont conservés.`:'Disponible à 100 k gagnés. Chaque étoile : revenus fixes +10 % pour toujours.'}</small></span><span class="pr">${g?'+'+g:fmt(S.run/1000)+' / 100 k'}</span>`,'t u',()=>ask());P.append(gate(b,()=>starGain()>0));}
- if(tab==='album'&&asub==='cartes'){const n=Object.keys(S.alb).length;const tot=T.reduce((a,t)=>a+RAR.filter((_,k)=>has(t,k)).length,0);para(`${n} sur ${tot} trouvées, soit revenus fixes +${n} %. Touchez une carte pour l’admirer.`);T.forEach((t,i)=>{if(!open(t)&&!RAR.some((_,k)=>S.alb[t.id+k]))return;const d=document.createElement('div');d.className='al';d.style.cssText='';const h=document.createElement('h3');h.textContent=open(t)||1?t.n:'';const box=document.createElement('section');box.className='al';box.append(h);ORD.forEach(k=>{if(!has(t,k))return;const r=RAR[k],got=S.alb[t.id+k];let e;if(got){e=btn('','r'+k,()=>show(i,k));e.append(thumb(t));e.setAttribute('aria-label',t.n+' '+r.n)}else{e=document.createElement('div');e.innerHTML='<b class="num" style="font-size:20px;color:var(--mut)">?</b>'}const s=document.createElement('span');s.textContent=r.s||r.n;e.append(s);box.append(e)});P.append(box)})}
+ if(tab==='album'&&asub==='cartes'){const n=Object.keys(S.alb).length;const tot=T.reduce((a,t)=>a+RAR.filter((_,k)=>has(t,k)).length,0);para(`${n} sur ${tot} trouvées, soit revenus fixes +${n} %. Touchez une carte pour l’admirer.`);T.forEach((t,i)=>{if(!open(t)&&!RAR.some((_,k)=>S.alb[t.id+k]))return;const d=document.createElement('div');d.className='al';d.style.cssText='';const h=document.createElement('h3');h.textContent=open(t)||1?t.n:'';const box=document.createElement('section');box.className='al';box.append(h);ORD.forEach(k=>{if(!has(t,k))return;const r=RAR[k],got=S.alb[t.id+k];let e;if(got){e=btn('','r'+k+(alb&&alb.i===i&&alb.r===k?' on':''),()=>show(i,k));e.append(thumb(t));e.setAttribute('aria-label',t.n+' '+r.n)}else{e=document.createElement('div');e.innerHTML='<b class="num" style="font-size:20px;color:var(--mut)">?</b>'}const s=document.createElement('span');s.textContent=r.s||r.n;e.append(s);box.append(e)});P.append(box)})}
  if(tab==='jeux'){const G=S.game,INFO={wheel:'Douze cases, de ×0 à ×3. En moyenne, la roue rend 96 % de la mise.',roul:'Trente-sept numéros. Rouge, noir, pair et impair paient ×2, le zéro ×36. Elle rend 97 % en moyenne.',slot:'Cinq lignes : trois rangées et deux diagonales. En moyenne, la machine rend 92 % de la mise.',sport:'Clubs imaginaires. Choisissez un ou plusieurs résultats : les cotes se multiplient, mais tout doit passer.'};
   if(gamesPanel(P,para,seg,y)){P.scrollTop=y;return}if(G==='loto'){lpanel(P,para,seg);P.scrollTop=y;return}para(INFO[G]);
   if(G==='roul'){seg(Object.entries(RB).map(([k,v])=>[k,v[0]]),rbet,v=>rbet=v);P.lastChild.classList.add('rl')}
@@ -493,6 +493,7 @@ function acts(){
  $('tag').hidden=true;
   if(sure){say('Vendre le kiosque ? Bourse et atelier repartent à zéro.');A.append(btn('Vendre, +'+starGain()+' étoiles','b r',()=>{const g=starGain();sure=false;const o=S;S=fresh();S.stars=o.stars+g;S.alb=o.alb;for(const k of['skin','skins','jack','qty','all','game','loto','mk','inv','tomb'])S[k]=o[k];S.mute=o.mute;S.first=0;save();setMode('card');deal(0);panel();win('+'+g+' étoiles',4)}),btn('Garder','b',()=>{sure=false;acts()}));return}
  if(mode==='coin'){if(busy)return;if(S.pend){say('En jeu : '+coin+fmt(S.pend)+(streak?' · série de '+streak:'')+'. Pile ou face ?');if(streak<6)A.append(btn('Pile','b r',()=>toss(0)),btn('Face','b r',()=>toss(1)));A.append(btn('Encaisser','b y',cash))}return}
+ if(mode==='album'){if(asub==='cartes'){if(alb)say(T[alb.i].n+' · '+RAR[alb.r].n+(RAR[alb.r].x>1?', gains ×'+RAR[alb.r].x:''));else say('Votre album est vide')}return}
  if(G2[mode]){G2[mode].A&&G2[mode].A(A,say);return}
  if(GM[mode]){if(mode==='roul'&&roulL&&!busy)say('Dernier tirage : '+roulL.txt);if(mode==='sport'&&sportL&&!busy)say(sportL);if(mode==='loto'&&!busy&&S.loto.res)A.append(btn('Voir le tirage','b y',lplay));if(busy||!card||card.done)return;A.append(btn('Revenir au ticket','b',()=>{if(!busy){setMode('card');tab='tickets';panel();acts()}}));return}
  if(!card)return;const t=T[card.i],B=S.book;
@@ -509,12 +510,17 @@ const pop=s=>{const p=$('pop');p.textContent=s;p.classList.remove('go');void p.o
 const win=(s,n)=>{pop(s);jingle(3+n);burst(18+n*22);if(n>2&&!calm)shake=.25};
 function cash(){if(!S.pend)return;const n=S.pend;S.pend=0;earn(n);beep(1319,0,.1);beep(1760,.08,.25);streak=0;burst(10);save();if(card)card.lost=card.wins=0;setMode('card');panel();acts()}
 const cst=t=>S.qty===10?Math.ceil(t.p*9.6):t.p,can=t=>open(t)&&(S.m>=cst(t)||t.p===1&&S.m<1);
-function buy(i){const t=T[i];if(busy||!can(t))return;if(tab==='jeux'){tab='tickets';sync()}if(S.book){pop('Carnet en cours');beep(220,0,.12,.06);return}if(busyCard())return;const free=S.m<1&&!S.pend;if(S.pend)cash();
+function buy(i){const t=T[i];if(busy||!can(t))return;if(tab==='jeux'||tab==='album'){tab='tickets';sync()}if(S.book){pop('Carnet en cours');beep(220,0,.12,.06);return}if(busyCard())return;const free=S.m<1&&!S.pend;if(S.pend)cash();
  const c=free?0:cst(t),book=S.qty===10&&!free,all=book&&S.all&&t.mode!=='lagon';S.m-=c;S.jack+=c*.04;S.last=i;S.n+=book?10:1;if(book&&!all)S.book={id:t.id,left:9};
  setMode('card');deal(i,0,free,all);save();panel();acts()}
 function fromBook(){const b=S.book,i=T.findIndex(t=>t.id===b.id);if(--b.left<1)S.book=null;S.last=i;setMode('card');deal(i,0,0,0,1);save();panel();acts()}
 const again=()=>{if(S.pend)cash();if(S.book)fromBook();else buy(S.m<1?0:card.demo?S.last:card.i)};
-function show(i,r){if(busy||S.pend||busyCard())return;setMode('card');newCard(i,r,{demo:1});acts()}
+let alb=null,albA=0;
+// l'album a sa propre carte : le ticket en main n'y apparaît jamais
+function albSet(i,r){if(i===undefined){if(alb&&S.alb[T[alb.i].id+alb.r])return;const L=T.flatMap((t,k)=>ORD.filter(q=>S.alb[t.id+q]).map(q=>({i:k,r:q}))).sort((a,b)=>RAR[b.r].x-RAR[a.r].x||b.i-a.i);if(!L.length){alb=null;return}({i,r}=L[0])}
+ alb={i,r};albA=0;const t=T[i],u=GR.album.m.material.uniforms;[u.tA,u.tF].forEach(x=>x.value&&x.value.dispose());const mk=c=>{const x=new TH.CanvasTexture(c);x.colorSpace=TH.NoColorSpace;x.anisotropy=8;return x};u.tA.value=mk(printed(t));u.tF.value=mk(foil(t));u.uR.value=r;u.uA.value.set(t.w/286,t.h/286)}
+function albTick(dt,t){const g=GR.album;albA=Math.min(1,albA+dt*(calm?9:1.7));g.m.visible=g.s.visible=!!alb;if(!alb)return;const e=1-Math.pow(1-albA,3),w=T[alb.i].w/286,h=T[alb.i].h/286,vw=2*5*Math.tan(22*PI/180)*cam.aspect,k=Math.min(.96,zH/h,vw*.93/w)*(.75+.25*e);g.position.set(0,zY+K.album*4.6,2.2);g.m.scale.set(w*k,h*k,1);g.m.rotation.set(-.1+ty,tx+(1-e)*PI,0);g.m.position.y=Math.sin(t*1.4)*.015;g.m.material.uniforms.uT.value=t;g.s.position.set(-tx*.42+.03,-.13+ty*.3,-.34-Math.abs(Math.sin(tx))*w/2);g.s.scale.set(w*k*Math.max(.05,Math.abs(Math.cos(g.m.rotation.y)))*1.03,h*k*1.03,1);g.s.material.opacity=.36*e*e}
+function show(i,r){if(mode!=='album')return;albSet(i,r);beep(300,0,.06);beep(420,.05,.08);panel();acts()}
 
 /* ───────── Scène 3D ───────── */
 const TH=window.THREE;let ren,scene,cam,shake=0;
@@ -574,7 +580,7 @@ function world(){
  [0,1].forEach(k=>{const m=new TH.Mesh(new TH.CircleGeometry(1.105,72),k?metal.face:metal.pile);m.position.z=k?.087:-.087;if(!k)m.rotation.x=PI;fi.add(m)});
  fi.traverse(m=>m.castShadow=false);
  // ombre douce posée juste derrière l'objet : elle suit son inclinaison au lieu de tomber au loin
- const soft=(round)=>{const c=canv(256,256),q=c.getContext('2d');q.shadowColor='#000';q.shadowBlur=34;q.shadowOffsetX=600;q.beginPath();round?q.arc(128-600,128,84,0,7):q.rect(44-600,44,168,168);q.fill();const m=new TH.Mesh(new TH.PlaneGeometry(256/168,256/168),new TH.MeshBasicMaterial({map:new TH.CanvasTexture(c),transparent:true,depthWrite:false,opacity:0}));m.renderOrder=-1;scene.add(m);return m};shC=soft(0);shF=soft(1);
+ const soft=(round)=>{const c=canv(256,256),q=c.getContext('2d');q.shadowColor='#000';q.shadowBlur=34;q.shadowOffsetX=600;q.beginPath();round?q.arc(128-600,128,84,0,7):q.rect(44-600,44,168,168);q.fill();const m=new TH.Mesh(new TH.PlaneGeometry(256/168,256/168),new TH.MeshBasicMaterial({map:new TH.CanvasTexture(c),transparent:true,depthWrite:false,opacity:0}));m.renderOrder=-1;scene.add(m);return m};shC=soft(0);shF=soft(1);{const g=new TH.Group();scene.add(g);GR.album=g;g.s=soft(0);g.add(g.s);g.m=new TH.Mesh(cardG.mesh.geometry,cardM.clone());g.add(g.m);g.visible=false}
  // matières communes aux jeux : laque vernie, or poli, émail
  const lac=(c,r=.28)=>new TH.MeshPhysicalMaterial({color:c,roughness:r,metalness:.05,clearcoat:1,clearcoatRoughness:.1,envMap:env,envMapIntensity:.4,side:TH.DoubleSide}),gold=new TH.MeshStandardMaterial({color:'#e9b04a',metalness:1,roughness:.24,envMap:env,envMapIntensity:1.1,side:TH.DoubleSide}),chrome=new TH.MeshStandardMaterial({color:'#dfe3e8',metalness:1,roughness:.18,envMap:env}),ruby=lac('#7d0a1f'),ink=lac('#14161f'),ivory=lac('#e2d3b2',.4);
  const tube=(pts0,r,par,z=0,closed=true)=>{const pts=[];pts0.forEach((a,i)=>{const b=pts0[(i+1)%pts0.length],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.12));for(let k=0;k<n;k++)pts.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])});return M(new TH.TubeGeometry(new TH.CatmullRomCurve3(pts.map(p=>V(p[0],p[1],0)),closed,'centripetal'),pts.length*2,r,8,closed),gold,0,0,z,par)};
@@ -711,7 +717,7 @@ function finish(){const t=T[card.i];card.done=1;sinceDone=0;S.held=0;coinTool.vi
  S.pend=n;S.rente+=rate;card.lost=!n&&!rate;card.rate=rate;card.wins=wins;
  if(n||rate){const m=n/(t.p*gainX()*(card.pack?10:1));win(jp?'JACKPOT !':rate?'+'+fmt1(rate)+' /s à vie':'+'+fmt(n),jp||rate||m>=50?4:m>=10?3:m>=3?1:0)}else{beep(196,0,.2,.08);beep(147,.13,.3,.08);if(card.bust)pop('Requin !')}save();acts()}
 function next(){ // Espace : encaisse si besoin, jette le ticket et en sort un nouveau
- if(tab==='marche')return;if(G2[mode]){if(mode==='crash'&&cr&&!cr.out&&busy)crCash();else if(mode==='claw'&&cl)clStop();else if(!busy){const g=G2[mode];if(!g.ok||g.ok())g.go()}return}
+ if(tab==='marche'||mode==='album')return;if(G2[mode]){if(mode==='crash'&&cr&&!cr.out&&busy)crCash();else if(mode==='claw'&&cl)clStop();else if(!busy){const g=G2[mode];if(!g.ok||g.ok())g.go()}return}
  if(busy||sure||!card&&!GM[mode]||card&&card.fast)return;if(mode==='coin'){if(S.pend)cash();return}if(mode==='wheel'){spin();return}if(mode==='slot'){pull();return}if(mode==='roul'){rollR();return}if(mode==='sport'){playBet();return}if(mode==='loto')return;
  const me=card,i=me.demo?S.last:me.i;if(me.demo)me.done=1;if(S.pend)cash();const J=S.m<1?0:i;
  if(!me.out){if(me.done){me.out=.001;coinTool.visible=false;beep(420,0,.07,.07);beep(260,.07,.1,.07)}else toss_out()}
@@ -864,8 +870,8 @@ const PAGES={
 };
 function head(t,bk){const h=$('dh');h.textContent='';h.append(el('h2','',t));const x=btn(bk&&stack.length>1?'Retour':playing&&!bk?'Fermer':'Retour','b',back);if(bk)h.append(x)}
 function draw(){const[v,a]=stack[stack.length-1],b=$('db');$('dlg').hidden=false;b.textContent='';$('dlg').className=v;PAGES[v](b,a);b.scrollTop=0;const f=b.querySelector('.y')||$('dh').querySelector('button')||b.querySelector('button');f&&f.focus({preventScroll:true})}
-const here=()=>GM[mode]?mode:mode==='coin'?'quitte':card?T[card.i].id:null;
-function fresh2(){streak=0;slotW=null;roulL=null;sportL='';lotoShow=null;lsel=new Set();lch=0;bet=.1;tab='tickets';hub=true;bj=vp=hl=cr=race=di=au=cl=to=null;pbl=[];pc=[];csel=[];mitem=mchat=mpick=null;hud('');sure=false;away=0;card=null;stackN2();wear();setMode('card');muteUI()}
+const here=()=>GM[mode]?mode:mode==='album'?'rare':mode==='coin'?'quitte':card?T[card.i].id:null;
+function fresh2(){streak=0;slotW=null;roulL=null;sportL='';lotoShow=null;lsel=new Set();lch=0;bet=.1;tab='tickets';alb=null;hub=true;bj=vp=hl=cr=race=di=au=cl=to=null;pbl=[];pc=[];csel=[];mitem=mchat=mpick=null;hud('');sure=false;away=0;card=null;stackN2();wear();setMode('card');muteUI()}
 const stackN2=()=>{pool.forEach(m=>m.visible=false)};
 function resetAll(){const mu=S.mute;S=fresh();S.mute=mu;fresh2();deal(0);save()}
 const num=x=>Number.isFinite(+x)&&+x>=0?+x:0;
@@ -880,6 +886,7 @@ function menuTick(dt,t){for(const g of[cardG,flip,...Object.values(GR),shC,shF,c
  cam.position.set(0,2.9,7.2);cam.lookAt(0,1.8,0);coinP.visible=parts.visible=false;ren.render(scene,cam)}
 /* nouveautés : ajouter la version la plus récente en haut de la liste */
 const NOTES=[
+ {v:'2.5',d:'27 décembre 2026',n:'Album à part',l:[['Mieux','L’album montre vos cartes et vos pièces, et plus jamais le ticket en cours.'],['Mieux','On peut admirer sa collection même avec un ticket à moitié gratté.']]},
  {v:'2.4',d:'27 décembre 2026',n:'Retour au simple',l:[['Retrait','Le bar-tabac et l’étagère. Le ticket revient seul sur son fond uni.'],['Mieux','La liste des tickets est de retour dans le panneau : un appui pour acheter.'],['Mieux','Les tickets mis de côté tiennent sur une ligne, au-dessus de la liste.'],['Mieux','La Bonne Mouette, refaite dans le cadre du jeu : résultats en lignes, tri, filtres, annonces suivies et offres.']]},
  {v:'2.3',d:'27 décembre 2026',n:'Chaque chose à sa place',l:[['Mieux','Les onglets et les boutons du haut ne bougent plus : même place au bar, dans les jeux et au marché.'],['Mieux','Sur téléphone, les onglets sont tout en bas, sous le pouce.']]},
  {v:'2.2',d:'27 décembre 2026',n:'La maison',l:[['Mieux','Toute l’interface des tickets fait partie du bar : caisse, ardoise accrochée à la poutre et plaques émaillées sur le comptoir.'],['Mieux','Le décor passe derrière l’ardoise et occupe tout l’écran.'],['Mieux','Les tickets mis de côté sont posés sur l’ardoise : touchez-en un pour le gratter.']]},
@@ -1062,7 +1069,7 @@ const G2={
 };
 const TICK={table:tableTick,crash:crashTick,crab:crabTick,plinko:plinkoTick,dice:diceTick,box:boxTick,claw:clawTick,tomb:tombTick,push:pushTick};
 for(const k in G2)GM[k]=G2[k].n;
-const GI={loto:'boule',wheel:'nova',roul:'roulette',slot:'sept',sport:'ballon'},gk=m=>({bj:'table',vp:'table',hl:'table'})[m]||m;for(const k in G2)GI[k]=G2[k].i;
+const GI={loto:'boule',wheel:'nova',roul:'roulette',slot:'sept',sport:'ballon'},gk=m=>m==='album'&&asub==='pieces'?'coin':({bj:'table',vp:'table',hl:'table'})[m]||m;for(const k in G2)GI[k]=G2[k].i;
 const stock=(id,r)=>{S.inv.push({id,r});if(S.inv.length>24)S.inv.shift()};
 function listPanel(P,para,seg){
  seg([[1,'À l’unité'],[10,'Carnet ×10']],S.qty,v=>S.qty=v);if(S.qty===10){seg([[0,'Un par un'],[1,'Tous ensemble']],S.all,v=>S.all=v)}
@@ -1152,7 +1159,7 @@ function mkBuy(P,B,M,add){const s=add(B,'div','ms'),i=el('input');Object.assign(
  add(fs,'h3','fh','Finition');ORD.forEach(k=>{const n=M.list.filter(x=>x.r===k).length;if(n||mfin===k)fb(RAR[k].n,mfin===k,ct('fin',x=>x.r===k),()=>mfin=mfin===k?-1:k)})}
 
 /* ───────── Boucle ───────── */
-let last=0,ui=0,sv=0;const KG=['card','coin','wheel','slot','roul','sport','loto','table','crash','crab','plinko','dice','box','claw','tomb','push'],K={card:0,coin:-1,wheel:-1,slot:-1,roul:-1,sport:-1,loto:-1,table:-1,crash:-1,crab:-1,plinko:-1,dice:-1,box:-1,claw:-1,tomb:-1,push:-1};let tx=0,ty=0;
+let last=0,ui=0,sv=0;const KG=['card','coin','wheel','slot','roul','sport','loto','table','crash','crab','plinko','dice','box','claw','tomb','push','album'],K={album:-1,card:0,coin:-1,wheel:-1,slot:-1,roul:-1,sport:-1,loto:-1,table:-1,crash:-1,crab:-1,plinko:-1,dice:-1,box:-1,claw:-1,tomb:-1,push:-1};let tx=0,ty=0;
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!playing){if(fanG)menuTick(dt,now/1000)}else if(!paused){coinP.visible=parts.visible=true;tick(dt,now/1000)}}
 function tick(dt,t){
  sync();const inc=income();if(inc)earn(inc*dt);
@@ -1173,6 +1180,7 @@ function tick(dt,t){
  {const dl=cardG.position.clone().sub(bp),bk=V(-.18*fitS,zY+.06+K.card*4.4-.14*fitS,2.2);pool.forEach((m,k)=>{m.visible=k<nb&&!!m.material.uniforms.tA.value&&(pk?cardG.visible:K.card>-.97);if(!m.visible)return;const n=k+1,w=T[card.i],a=w.w/286,b=w.h/286;m.material.uniforms.uT.value=t;m.material.uniforms.uGlow.value*=Math.exp(-dt*3);
   if(pk){const s2=sc0+(gr.s-sc0)*sp,o=V(n*.082,n*.078,-n*.09).multiplyScalar(sc0).applyEuler(cardG.rotation);m.position.copy(stk).add(o).lerp(gr(n),sp);m.position.addScaledVector(dl,1+n*.03);m.rotation.copy(cardG.rotation);m.scale.set(a*s2,b*s2,1)}
   else{const s2=fitS*.9,o=V(n*.052,n*.05,-n*.06-.03).multiplyScalar(s2),q=new TH.Euler(-.1+ty,tx,0);o.applyEuler(q);m.position.copy(bk).add(o);m.rotation.copy(q);m.scale.set(a*s2,b*s2,1)}})}
+ if(GR.album.visible)albTick(dt,t);
  shC.visible=cardG.visible&&!!card;if(shC.visible){const o=card.out||0,w=T[card.i],k=cardG.scale.x,a=Math.max(0,1-o*2.6)*e*e;shC.position.set(cardG.position.x*(1-o)-tx*.42+.03,cardG.position.y-.13+ty*.3-o*.5,1.88-(nb?nb*.095*cardG.scale.x*(1-sp):0)-Math.abs(Math.sin(tx))*w.w/572-Math.abs(Math.sin(ty-.1))*w.h/572);shC.rotation.z=cardG.rotation.z;shC.scale.set(w.w/286*k*Math.max(.05,Math.abs(Math.cos(cardG.rotation.y)))*1.03,w.h/286*k*1.03,1);shC.material.opacity=.36*a*(1-sp)}
  cardG.updateMatrixWorld(true);
  // main automatique
@@ -1180,7 +1188,7 @@ function tick(dt,t){
   if(!card.done&&anim>=1&&T[card.i].mode==='lagon'&&card.o.k>=3)finish();else if(!card.done&&anim>=1){const z=T[card.i].cells,j=card.cells.findIndex(c=>!c.done);if(j>=0){if(card.aj!==j){card.aj=j;card.a=0;lastS=null}card.a+=dt*(.7+lv('hand')*.65);const q=z[j],u=card.a%1.02,y=q.y+q.h*(.1+.8*u),x=q.x+q.w*(.5+.42*Math.sin(u*PI*7));if(card.a>2)wipe(j);else scratch(x,y);if(card&&!card.done)place({x:x/T[card.i].w,y:1-y/T[card.i].h})}}
   else if(card.done){coinTool.visible=ptr.in&&coinTool.visible&&false;sinceDone+=dt;if(sinceDone>1.5-lv('hand')*.17){sinceDone=0;if(S.pend)cash();if(S.book)fromBook();else{const i=S.m<1?0:card.i;if(can(T[i]))buy(i)}}}}
  // pile ou face, roue
- if(flipA){flipA.t+=dt/(calm?.6:1.5);const u=Math.min(1,flipA.t);flip.inner.rotation.x=flipA.from+(flipA.to-flipA.from)*(1-Math.pow(1-u,2.2));flip.position.y+=Math.sin(u*PI)*1.1;if(u>=1){const a=flipA;flipA=null;flip.inner.rotation.x=a.r?0:PI;tossed(a)}}else if(mode==='coin')flip.rotation.y=Math.sin(t)*.25;
+ if(flipA){flipA.t+=dt/(calm?.6:1.5);const u=Math.min(1,flipA.t);flip.inner.rotation.x=flipA.from+(flipA.to-flipA.from)*(1-Math.pow(1-u,2.2));flip.position.y+=Math.sin(u*PI)*1.1;if(u>=1){const a=flipA;flipA=null;flip.inner.rotation.x=a.r?0:PI;tossed(a)}}else if(mode==='coin'||mode==='album')flip.rotation.y=Math.sin(t)*.25;
  shF.visible=flip.visible;{const h=flipA?Math.sin(Math.min(1,flipA.t)*PI):0;shF.position.set(-flip.rotation.y*.35+.03,1.98+K.coin*4.4-.14-h*.25,1.84-.9*Math.min(1,h*4));shF.scale.set(2.3*Math.cos(flip.rotation.y)*(1-h*.25),2.3*(1-h*.25),1);shF.material.opacity=.36*(1-h*.65)}
  if(wheelA){wheelA.t+=dt/(calm?1:4.2);const u=Math.min(1,wheelA.t),z=wheelA.from+(wheelA.to-wheelA.from)*(1-Math.pow(1-u,3.2));wheel.inner.rotation.z=z;const k=Math.floor(z/(PI/6));if(k!==wheelA.k){wheelA.k=k;beep(1100,0,.03,.05,'square');pal.rotation.z=-.35}pal.rotation.z*=.85;if(u>=1){const a=wheelA;wheelA=null;pal.rotation.z=0;spun(a)}}
  if(slot.visible){if(slotA){slotA.t+=dt/(calm?.5:1);let all=1;reels.forEach((g,i)=>{const D=1.15+i*.55,u=Math.min(1,slotA.t/D),b=u<1?1-Math.pow(1-u,2.4):1;g.rotation.x=slotA.from[i]+(slotA.to[i]-slotA.from[i])*b;if(u<1)all=0;else if(!slotA.k[i]){slotA.k[i]=1;beep(330+i*70,0,.08,.1,'square')}});lever.rotation.x=slotA.t<.7?Math.sin(slotA.t/.7*PI)*1.15:0;if(all&&slotA.t>2.35){const a=slotA;slotA=null;reels.forEach((g,i)=>g.rotation.x=(a.st[i]+.5)*PI/6);pulled(a)}}
