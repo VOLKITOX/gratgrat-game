@@ -1,0 +1,2 @@
+{ "appId": "fr.gratgrat.jeu", "productName": "GratGrat", "directories": { "app": "app", "output": "sortie/windows" }, "electronVersion": "39.8.10", "electronLanguages": ["fr", "en-US"], "npmRebuild": false, "publish": null,
+  "files": ["**/*", "!icon.*"], "win": { "target": [{ "target": "portable", "arch": ["x64"] }], "icon": "app/icon.ico" }, "portable": { "artifactName": "GratGrat.exe" } }
