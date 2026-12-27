@@ -5,7 +5,8 @@ Jeu incrémental de tickets à gratter, en monnaie fictive.
 ## Publier une mise à jour
 
 1. Remplacez ou modifiez `jeu/index.html`.
-2. Lancez `publier.bat` (Windows) ou `publier.command` (Mac), ou faites `git push` sur `main`.
+2. Ajoutez une entrée en haut de `NOTES` dans ce fichier : elle s'affiche dans « Nouveautés » au menu.
+3. Lancez `publier.bat` (Windows) ou `publier.command` (Mac), ou faites `git push` sur `main`.
 
 GitHub construit alors une nouvelle version. Les jeux installés la cherchent au lancement puis toutes les 30 minutes, la téléchargent, et l'installent au lancement suivant (ou tout de suite depuis le menu). Les parties sont conservées. Si une version ne démarre pas, l'app revient à celle livrée avec elle.
 
