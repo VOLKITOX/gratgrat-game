@@ -13,6 +13,7 @@
 ## Le jeu
 
 - **18 tickets à gratter à la main**, débloqués au fil de la partie, avec 8 finitions, de la carte classique à l'or, l'obsidienne et le cosmos.
+- **Une scanneuse à code-barres** pour encaisser sa pile de tickets gagnants, avec le reçu qui s'imprime.
 - **16 jeux de port et de fête foraine** : La Mouette, pousse-pièces, course de crabes, blackjack, vidéo poker, plinko, 421, pince à trésors, conteneurs aux enchères, loto, roulette, machine à sous, tombola du jour...
 - **La Bonne Mouette**, un marché de petites annonces entre joueurs simulés : profils, messages, négociation, et quelques escrocs à repérer.
 - **Un kiosque à faire grandir**, avec robots gratteurs, améliorations, album et huit monnaies frappées.
