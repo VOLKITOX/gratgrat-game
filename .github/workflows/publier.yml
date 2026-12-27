@@ -2,6 +2,7 @@ name: Publier GratGrat
 on:
   push:
     branches: [main]
+    paths-ignore: ['README.md', 'images/**', 'outils/PUBLIER.md']
   workflow_dispatch:
 permissions:
   contents: write

@@ -1,25 +1,27 @@
-# GratGrat
+<p align="center"><img src="app/icon.png" width="120" alt=""></p>
+<h1 align="center">GratGrat</h1>
+<p align="center">Grattez, collectionnez, misez. Un jeu incrémental de tickets à gratter en 3D low-poly.</p>
 
-Jeu incrémental de tickets à gratter, en monnaie fictive.
+<p align="center">
+<a href="https://github.com/VOLKITOX/gratgrat-game/releases/latest/download/GratGrat.exe"><b>Windows</b></a> ·
+<a href="https://github.com/VOLKITOX/gratgrat-game/releases/latest/download/GratGrat-Mac-Apple-Silicon.zip"><b>Mac Apple Silicon</b></a> ·
+<a href="https://github.com/VOLKITOX/gratgrat-game/releases/latest/download/GratGrat-Mac-Intel.zip"><b>Mac Intel</b></a>
+</p>
 
-## Publier une mise à jour
+![L'accueil de GratGrat, avec un éventail de tickets](images/accueil.jpg)
 
-1. Remplacez ou modifiez `jeu/index.html`.
-2. Lancez `publier.bat` (Windows) ou `publier.command` (Mac), ou faites `git push` sur `main`.
+## Le jeu
 
-GitHub construit alors une nouvelle version. Les jeux installés la cherchent au lancement puis toutes les 30 minutes, la téléchargent, et l'installent au lancement suivant (ou tout de suite depuis le menu). Les parties sont conservées. Si une version ne démarre pas, l'app revient à celle livrée avec elle.
+- **18 tickets à gratter à la main**, chacun avec ses règles : bingo, morpion, vingt-et-un, mots à compléter, lagon aux requins, rente à vie, jackpot progressif.
+- **8 finitions**, de la carte classique à l'or, l'obsidienne et le cosmos, à réunir dans l'album.
+- **Des carnets de dix**, à détacher un par un ou à gratter tous ensemble.
+- **Loto toutes les dix minutes**, roulette, roue, machine à sous et paris sur des clubs imaginaires.
+- **Revente entre joueurs simulés** : plus le prix est haut, plus le risque d'arnaque monte.
+- **Un kiosque à faire grandir**, avec robots gratteurs, améliorations et huit monnaies frappées.
 
-Le dépôt doit être **public**, sinon les joueurs ne peuvent pas télécharger les mises à jour. Toute personne qui peut écrire sur `main` peut publier chez tous les joueurs.
+| | |
+|---|---|
+| ![Un ticket Dragon de Jade en train d'être gratté](images/ticket.jpg) | ![La machine à sous La Mouette d'Or](images/machine.jpg) |
+| ![La machine du loto et ses boules](images/loto.jpg) | ![La roulette](images/roulette.jpg) |
 
-## Dossiers
-
-- `jeu/` : le jeu, un seul fichier HTML
-- `app/` : la fenêtre de bureau (Electron). Si vous modifiez `main.js` ou `preload.js`, augmentez `APP_VERSION` : les joueurs seront invités à retélécharger l'app.
-- `outils/` : assemblage et construction des apps
-
-## Construire soi-même
-
-    npm install
-    npm run essai      # lance le jeu
-    npm run assembler && npm run windows
-    npm run mac        # sur Mac, ou sur Linux avec rcodesign
+Toutes les monnaies sont fictives : rien ne s'achète et rien ne se gagne en argent réel.
