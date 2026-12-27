@@ -12,14 +12,14 @@
 
 ## Le jeu
 
-- **18 tickets à gratter à la main**, exposés sur une étagère qui se remplit au fil de la partie, avec 8 finitions, de la carte classique à l'or, l'obsidienne et le cosmos.
+- **18 tickets à gratter à la main**, exposés derrière le comptoir d'un bar-tabac qui se remplit au fil de la partie, avec 8 finitions, de la carte classique à l'or, l'obsidienne et le cosmos.
 - **16 jeux de port et de fête foraine** : La Mouette, pousse-pièces, course de crabes, blackjack, vidéo poker, plinko, 421, pince à trésors, conteneurs aux enchères, loto, roulette, machine à sous, tombola du jour...
 - **La Bonne Mouette**, un marché de petites annonces entre joueurs simulés : profils, messages, négociation, et quelques escrocs à repérer.
 - **Un kiosque à faire grandir**, avec robots gratteurs, améliorations, album et huit monnaies frappées.
 
 | | |
 |---|---|
-| ![L'étagère de tickets](images/etagere.jpg) | ![Le marché La Bonne Mouette](images/marche.jpg) |
+| ![Le comptoir du bar-tabac et ses tickets](images/etagere.jpg) | ![Le marché La Bonne Mouette](images/marche.jpg) |
 | ![La Mouette, un multiplicateur qui grimpe](images/mouette.jpg) | ![La table de blackjack](images/blackjack.jpg) |
 | ![Le pousse-pièces](images/pousse.jpg) | ![La machine à sous La Mouette d'Or](images/machine.jpg) |
 
