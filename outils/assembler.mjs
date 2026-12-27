@@ -11,12 +11,12 @@ h = une(h, /https:\/\/cdn\.jsdelivr\.net\/npm\/three@[^"]*/g, 'three.min.js');
 fs.writeFileSync(path.join(but, 'index.html'), h);
 fs.copyFileSync(`${nm}/three/build/three.min.js`, `${but}/three.min.js`);
 let css = '';
-for (const [f, n, w] of [['lilita-one', 'Lilita One', 400], ['caveat-brush', 'Caveat Brush', 400], ['figtree', 'Figtree', 500], ['figtree', 'Figtree', 700], ['figtree', 'Figtree', 800]]) {
+for (const [f, n, w] of [['lilita-one', 'Lilita One', 400], ['figtree', 'Figtree', 500], ['figtree', 'Figtree', 700], ['figtree', 'Figtree', 800]]) {
   const o = `${f}-${w}.woff2`; fs.copyFileSync(`${nm}/@fontsource/${f}/files/${f}-latin-${w}-normal.woff2`, `${but}/${o}`);
   css += `@font-face{font-family:'${n}';font-weight:${w};src:url(${o}) format('woff2')}\n`;
 }
 fs.writeFileSync(`${but}/fonts.css`, css);
-const lic = [['three.js', `${nm}/three/LICENSE`], ['Lilita One', `${nm}/@fontsource/lilita-one/LICENSE`], ['Figtree', `${nm}/@fontsource/figtree/LICENSE`], ['Caveat Brush', `${nm}/@fontsource/caveat-brush/LICENSE`]];
+const lic = [['three.js', `${nm}/three/LICENSE`], ['Lilita One', `${nm}/@fontsource/lilita-one/LICENSE`], ['Figtree', `${nm}/@fontsource/figtree/LICENSE`]];
 fs.writeFileSync(`${but}/licences.txt`, lic.map(([n, f]) => `===== ${n} =====\n${fs.readFileSync(f, 'utf8')}`).join('\n'));
 fs.writeFileSync(`${but}/version.json`, JSON.stringify({ version }));
 const lot = JSON.stringify(Object.fromEntries(fs.readdirSync(but).map(f => [f, fs.readFileSync(path.join(but, f)).toString('base64')])));

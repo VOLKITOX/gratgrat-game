@@ -1,20 +1,5 @@
 {
-  "name": "gratgrat-projet",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "assembler": "node outils/assembler.mjs",
-    "essai": "node outils/assembler.mjs && electron app",
-    "windows": "electron-builder --win portable --x64 -c outils/windows.json",
-    "mac": "node outils/mac.mjs"
-  },
-  "devDependencies": {
-    "@electron/packager": "20.3.1",
-    "@fontsource/caveat-brush": "6.0.0",
-    "@fontsource/figtree": "6.0.0",
-    "@fontsource/lilita-one": "6.0.0",
-    "electron": "39.8.10",
-    "electron-builder": "26.18.0",
-    "three": "0.160.0"
-  }
+  "name": "gratgrat-projet", "private": true, "type": "module",
+  "scripts": { "assembler": "node outils/assembler.mjs", "essai": "node outils/assembler.mjs && electron app", "windows": "electron-builder --win portable --x64 -c outils/windows.json", "mac": "node outils/mac.mjs" },
+  "devDependencies": { "@electron/packager": "20.3.1", "@fontsource/figtree": "6.0.0", "@fontsource/lilita-one": "6.0.0", "electron": "39.8.10", "electron-builder": "26.18.0", "three": "0.160.0" }
 }
