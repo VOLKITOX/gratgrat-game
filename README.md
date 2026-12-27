@@ -20,8 +20,8 @@
 
 | | |
 |---|---|
-| ![Un ticket à gratter et la liste](images/tickets.jpg) | ![Le marché La Bonne Mouette](images/marche.jpg) |
-| ![La Mouette, un multiplicateur qui grimpe](images/mouette.jpg) | ![La table de blackjack](images/blackjack.jpg) |
-| ![Le pousse-pièces](images/pousse.jpg) | ![La machine à sous La Mouette d'Or](images/machine.jpg) |
+| ![La salle de jeux](images/salle.jpg) | ![Un ticket à gratter et la liste](images/tickets.jpg) |
+| ![Le marché La Bonne Mouette](images/marche.jpg) | ![La Mouette, un multiplicateur qui grimpe](images/mouette.jpg) |
+| ![La table de blackjack](images/blackjack.jpg) | ![Le pousse-pièces](images/pousse.jpg) |
 
 Toutes les monnaies sont fictives : rien ne s'achète et rien ne se gagne en argent réel.
