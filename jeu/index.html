@@ -63,6 +63,11 @@ i.c{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;backgr
 #stage{position:relative;overflow:hidden;grid-column:1}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #stage canvas.on{cursor:none}
+/* halo des finitions rares, derrière le ticket */
+#halo{position:absolute;left:50%;top:47%;height:112%;aspect-ratio:1.22;transform:translate(-50%,-50%) scale(.7);opacity:0;pointer-events:none;transition:opacity .45s,transform .7s cubic-bezier(.2,.9,.3,1.15);-webkit-mask:radial-gradient(closest-side,#000 38%,rgba(0,0,0,.72) 54%,rgba(0,0,0,.34) 72%,rgba(0,0,0,.1) 88%,transparent);mask:radial-gradient(closest-side,#000 38%,rgba(0,0,0,.72) 54%,rgba(0,0,0,.34) 72%,rgba(0,0,0,.1) 88%,transparent)}
+#halo.on{opacity:var(--ho,.85);transform:translate(-50%,-50%)}#halo i{position:absolute;inset:-25%;background:var(--hb);animation:halo 3.6s ease-in-out infinite alternate}@keyframes halo{from{opacity:.78}to{opacity:1}}
+#halo.r1 i{--hb:#7cc4ff}#halo.r4 i{--hb:linear-gradient(120deg,#c3cfdd,#93a5ba 45%,#d3dce6)}#halo.r5 i{--hb:linear-gradient(120deg,#ffd257,#f5a511 50%,#ffdf7a)}#halo.r6 i{--hb:linear-gradient(120deg,light-dark(#3d2a63,#7a4fd0),light-dark(#150f26,#43287d) 50%,light-dark(#6a3fa8,#9a63ee))}
+#halo:is(.r2,.r3,.r7) i{animation:halo 3.6s ease-in-out infinite alternate,halor 16s linear infinite}@keyframes halor{to{transform:rotate(360deg)}}#halo.r2 i{--hb:conic-gradient(#ff9ecf,#ffd98a,#9df0c4,#8fd0ff,#c3a4ff,#ff9ecf)}#halo.r3 i{--hb:conic-gradient(#ff5d8f,#ffb13d,#f7ee4e,#3fe08f,#35b8ff,#8b5dff,#ff5d8f)}#halo.r7 i{--hb:conic-gradient(#2a1d8f,#b02fd0,#1f5fe0,#4a1fa8,#ff5fb0,#2a1d8f)}#halo:is(.r1,.r2){--ho:.62}
 #tag{position:absolute;left:20px;top:2px;font-size:14px;color:var(--mut);pointer-events:none}
 #pop{position:absolute;left:0;right:0;top:36%;text-align:center;font-size:clamp(40px,8vw,76px);color:var(--ink);-webkit-text-stroke:12px var(--bg);paint-order:stroke fill;pointer-events:none;opacity:0}
 #pop.go{animation:pop 1.3s ease-out}
@@ -621,7 +626,7 @@ void main(){
  gl_FragColor=vec4(col,1.);}`;
 
 function world(){
- ren=new TH.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.shadowMap.enabled=true;ren.shadowMap.type=TH.PCFSoftShadowMap;stage.prepend(ren.domElement);$('fail').hidden=true;
+ ren=new TH.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.shadowMap.enabled=true;ren.shadowMap.type=TH.PCFSoftShadowMap;stage.prepend(ren.domElement);{const h=el('div','','<i></i>');h.id='halo';h.setAttribute('aria-hidden','true');stage.prepend(h)}$('fail').hidden=true;
  scene=new TH.Scene();cam=new TH.PerspectiveCamera(44,1,.1,120);
  scene.add(new TH.HemisphereLight('#ffffff','#c9c9c6',2.3));const d=new TH.DirectionalLight('#ffffff',2.5);d.position.set(-5,9,6);d.castShadow=true;d.shadow.mapSize.set(1024,1024);Object.assign(d.shadow.camera,{left:-7,right:7,top:7,bottom:-5,near:1,far:26});d.shadow.bias=-.002;scene.add(d);
  // sol invisible qui reçoit l'ombre
@@ -1019,7 +1024,7 @@ function applyCfg(){const d=document.documentElement;if(CFG.theme==='auto'){if(d
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e};
 const hasGame=()=>S.n>0||S.run>0||S.stars>0||Object.keys(S.alb).length>1;
 function play(){playing=true;paused=false;stack=[];document.body.classList.remove('menu');$('dlg').hidden=true;$('title').hidden=true;if(fanG)fanG.visible=false;size();if(!card){if(S.first)deal(0);else deal(S.last||0,1);if(away)setTimeout(()=>pop('+'+fmt(away)),500)}panel();acts();last=performance.now()}
-function mainMenu(){CASINO.leave();save();playing=false;paused=true;stack=[];$('dlg').hidden=true;document.body.classList.add('menu');const t=$('title');t.hidden=false;const m=$('tm');m.textContent='';const go=(n,c,f)=>{const b=btn(n,'b '+c,f);m.append(b);return b};
+function mainMenu(){haloK=0;$('halo').classList.remove('on');CASINO.leave();save();playing=false;paused=true;stack=[];$('dlg').hidden=true;document.body.classList.add('menu');const t=$('title');t.hidden=false;const m=$('tm');m.textContent='';const go=(n,c,f)=>{const b=btn(n,'b '+c,f);m.append(b);return b};
  const f=go(hasGame()?'Continuer':'Jouer','y',play);if(majP)go('Installer la mise à jour','',()=>{save();APP.apply()});if(hasGame())go('Nouvelle partie','',()=>view('reset'));go('Guide des jeux','',()=>view('guide'));go('Nouveautés'+(newNotes()?'<i class="dot" title="Non lu"></i>':''),'',()=>view('notes'));go('Réglages','',()=>view('cfg'));if(APP)go('Quitter','',()=>{save();APP.quit()});
  $('ts').innerHTML=hasGame()?coin+fmt(S.m)+' '+U(S.m)+' · '+(n=>n+(n>1?' cartes':' carte'))(Object.keys(S.alb).length):'';if(!$('lb').style.maskImage){const c=bars('GRATGRAT'),m='url('+c.toDataURL()+')',z=c.width/(c.width-60)*100+'% 100%';for(const p of['mask','webkitMask']){$('lb').style[p+'Image']=m;$('lb').style[p+'Size']=z;$('lb').style[p+'Position']='center'}}$('tv').textContent=' Version '+NOTES[0].v+'.';makeFan();size();f.focus({preventScroll:true})}
 const pause=()=>{if(!playing||paused)return;save();view('pause')};
@@ -1067,6 +1072,7 @@ function menuTick(dt,t){for(const g of[cardG,flip,...Object.values(GR),shC,shF,c
  cam.position.set(0,2.9,7.2);cam.lookAt(0,1.8,0);coinP.visible=parts.visible=false;ren.render(scene,cam)}
 /* nouveautés : ajouter la version la plus récente en haut de la liste */
 const NOTES=[
+ {v:'4.5',d:'28 décembre 2026',n:'Halo',l:[['Ajout','Un halo de couleur entoure les tickets rares : doré pour l’or, irisé pour l’holo, violet sombre pour l’obsidienne...'],['Mieux','Le reçu du scan sort aussi avec la main automatique, puis se range tout seul.']]},
  {v:'4.4',d:'28 décembre 2026',n:'Bip, bip, bip',l:[['Retour','La pile de tickets gagnants et la scanneuse. Elle travaille toute seule : les tickets passent un par un, de plus en plus vite.'],['Retour','Le reçu à la fin du scan.']]},
  {v:'4.3',d:'28 décembre 2026',n:'Tapis',l:[['Ajout','« Tout miser » et une somme de votre choix dans les jeux, à la roulette et sur les machines à sous. On peut écrire 12k ou 2,5M.']]},
  {v:'4.2',d:'28 décembre 2026',n:'Le tapis et le guichet',l:[['Ajout','Marché : un service après-vente pour les arnaques, avec ses conseillers douteux et vos demandes grotesques. Virement fou, caisse de tickets, mouette de garde...'],['Ajout','Roulette : le tapis complet, avec jetons, chevaux, carrés, transversales, sixains, colonnes et douzaines.'],['Ajout','Blackjack : séparez deux cartes de même valeur, jusqu’à quatre mains.']]},
@@ -1295,7 +1301,7 @@ function scTx(id){if(scTxs[id])return scTxs[id];const t=mt(id),c=canv(t.w,t.h),g
 function scSet(m,w,k=.94){m.visible=!!w;if(!w)return;const t=mt(w.id);m.scale.set(t.w/286*k,t.h/286*k,1);if(m.k===w.id+w.r)return;m.k=w.id+w.r;const u=m.material.uniforms;u.tA.value=scTx(w.id);u.tF.value=GR.scan.none;u.uR.value=w.r;u.uGlow.value=u.uDim.value=0;u.uA.value.set(t.w/286,t.h/286)}
 const scHud=()=>hud(sc.n?fmt(sc.tot)+' '+U(sc.tot):nT(S.win.length)+' à scanner','s');
 function scanOpen(){if(busy)return;if(S.pend)cash();if(!S.win.length||!scanFree())return;tab='tickets';scanOn=true;sc=scNew();sync();scHud();panel();acts()}
-function scanEnd(){const L=sc.log,tot=sc.tot;sc.log=[];scanOn=false;if(card&&card.out)deal(card.i,1);sync();panel();acts();if(!L.length)return;if(S.auto&&lv('hand')||L.length<3)toast(nT(L.length)+' scanné'+(L.length>1?'s':'')+' : +'+fmt(tot)+' '+U(tot));else{S.nrc=(S.nrc||0)+1;save();view('recu',{L,tot,no:S.nrc})}}
+function scanEnd(){const L=sc.log,tot=sc.tot;sc.log=[];scanOn=false;if(card&&card.out)deal(card.i,1);sync();panel();acts();if(!L.length)return;if(L.length<3)toast(nT(L.length)+' scanné'+(L.length>1?'s':'')+' : +'+fmt(tot)+' '+U(tot));else{S.nrc=(S.nrc||0)+1;save();const o={L,tot,no:S.nrc};view('recu',o);if(S.auto&&lv('hand'))setTimeout(()=>{const v=stack[stack.length-1];if(v&&v[1]===o)back()},4200)}}
 const scanFree=()=>!card||card.done||card.demo||(pop('Grattez ou jetez'),beep(220,0,.12,.06),false);
 function scanGo(){sc.fast=sc.fast?0:1;acts()}
 function scanPay(w){earn(w.v);S.nsc=(S.nsc||0)+1;save()}
@@ -1809,8 +1815,11 @@ function mkBuy(P,B,M,add){const s=add(B,'div','ms'),i=el('input');Object.assign(
 /* ───────── Boucle ───────── */
 let last=0,ui=0,sv=0;const KG=['card','coin','wheel','slot','roul','sport','loto','table','crash','crab','plinko','dice','box','claw','tomb','push','album','carton','scan'],K={scan:-1,carton:-1,album:-1,card:0,coin:-1,wheel:-1,slot:-1,roul:-1,sport:-1,loto:-1,table:-1,crash:-1,crab:-1,plinko:-1,dice:-1,box:-1,claw:-1,tomb:-1,push:-1};let tx=0,ty=0;
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!playing){if(fanG)menuTick(dt,now/1000)}else if(!paused){coinP.visible=parts.visible=true;tick(dt,now/1000)}}
+// finition du ticket montré, pour le halo
+const haloR=()=>turn.on?0:mode==='card'?card&&!card.out&&anim>.22?card.pack?card.pack.reduce((a,c)=>RAR[c.r].x>RAR[a].x?c.r:a,0):card.r:0:mode==='carton'?bxA&&bxA.ph===2?bxA.w.r:0:mode==='album'&&asub==='cartes'&&alb?alb.r:0;let haloK=0;
+function haloTick(){const r=haloR();if(r===haloK)return;haloK=r;const h=$('halo');if(r)h.className='r'+r+' on';else h.classList.remove('on')}
 function tick(dt,t){
- sync();const inc=income();if(inc)earn(inc*dt);
+ sync();haloTick();const inc=income();if(inc)earn(inc*dt);
  $('money').textContent=fmt(S.m);
  if((ui+=dt)>.25){ui=0;if(!busy)unlocks();if(market())panel();ldraw();$('rate').textContent=U(S.m)+(inc?'  +'+fmt1(inc)+' /s':'');watch.forEach(([b,f])=>{const v=f()?'false':'true';if(b.getAttribute('aria-disabled')!==v)b.setAttribute('aria-disabled',v)});if(shown!==T.map(open).join()+starGain())panel()}
  if((sv+=dt)>5){sv=0;save()}
