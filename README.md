@@ -14,7 +14,7 @@
 
 - **Un monde low-poly en orbite** derrière tout le jeu, et une musique d'ambiance composée en direct, différente dans chaque onglet.
 - **18 tickets à gratter à la main**, débloqués au fil de la partie, avec 8 finitions, de la carte classique à l'or, l'obsidienne et le cosmos.
-- **Une scanneuse à code-barres** qui passe toute seule la pile de tickets gagnants, un par un, puis imprime le reçu. Tous les reçus sont archivés par session.
+- **Un scan dans la main** : un laser lit chaque ticket gagnant, bip, l’argent est versé. Les reçus sont archivés par session.
 - **Des boîtes en carton**, une par ticket débloqué : les rabats s'ouvrent et une roulette de tickets défile pour en offrir un.
 - **Dix machines à sous** aux règles très différentes : jokers collants, grappes, avalanches, orbes multiplicateurs, relances à jackpots, livre mystère... avec tours gratuits et achat du bonus.
 - **16 autres jeux** en 3D : roulette avec son tapis complet, blackjack avec mains séparées, loto, pince à trésors, course de crabes...
@@ -28,6 +28,6 @@
 | ![Sucre Fou, grappes et avalanches](images/slot-sucre.jpg) | ![Perles du Dragon, relances et jackpots](images/slot-dragon.jpg) |
 | ![Une boîte en carton et sa roulette de tickets](images/carton.jpg) | ![Une discussion au marché](images/discussion.jpg) |
 | ![La salle de jeux](images/jeux.jpg) | ![La roulette](images/roulette.jpg) |
-| ![Un ticket à gratter et la liste](images/tickets.jpg) | ![La scanneuse et la pile de tickets gagnants](images/scanner.jpg) |
+| ![Un ticket à gratter et la liste](images/tickets.jpg) | ![Un ticket gagnant scanné dans la main](images/scanner.jpg) |
 
 Toutes les monnaies sont fictives : rien ne s'achète et rien ne se gagne en argent réel.
