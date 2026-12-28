@@ -13,15 +13,18 @@
 ## Le jeu
 
 - **18 tickets à gratter à la main**, débloqués au fil de la partie, avec 8 finitions, de la carte classique à l'or, l'obsidienne et le cosmos.
-- **Une scanneuse à code-barres** pour encaisser sa pile de tickets gagnants, avec le reçu qui s'imprime.
+- **Des boîtes en carton**, une par ticket débloqué : les rabats s'ouvrent et une roulette de tickets défile pour en offrir un.
 - **Dix machines à sous** aux règles très différentes : jokers collants, grappes, avalanches, orbes multiplicateurs, relances à jackpots, livre mystère... avec tours gratuits et achat du bonus.
-- **La Bonne Mouette**, un marché de petites annonces entre joueurs simulés : profils, messages, négociation, et quelques escrocs à repérer.
+- **16 autres jeux** en 3D, du loto à la roulette, de la pince à trésors à la course de crabes.
+- **La Bonne Mouette**, un marché de petites annonces entre joueurs simulés : profils, vraies discussions où chacun a son caractère, négociation, et quelques escrocs à repérer.
 - **Un kiosque à faire grandir**, avec robots gratteurs, améliorations, album et huit monnaies frappées.
 
 | | |
 |---|---|
 | ![La salle des machines à sous](images/salle.jpg) | ![Meute Royale, jokers collants](images/slot-niche.jpg) |
 | ![Sucre Fou, grappes et avalanches](images/slot-sucre.jpg) | ![Perles du Dragon, relances et jackpots](images/slot-dragon.jpg) |
+| ![Une boîte en carton et sa roulette de tickets](images/carton.jpg) | ![Une discussion au marché](images/discussion.jpg) |
+| ![La salle de jeux](images/jeux.jpg) | ![La roulette](images/roulette.jpg) |
 | ![Un ticket à gratter et la liste](images/tickets.jpg) | ![Le marché La Bonne Mouette](images/marche.jpg) |
 
 Toutes les monnaies sont fictives : rien ne s'achète et rien ne se gagne en argent réel.
