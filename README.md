@@ -26,6 +26,6 @@
 | ![Sucre Fou, grappes et avalanches](images/slot-sucre.jpg) | ![Perles du Dragon, relances et jackpots](images/slot-dragon.jpg) |
 | ![Une boîte en carton et sa roulette de tickets](images/carton.jpg) | ![Une discussion au marché](images/discussion.jpg) |
 | ![La salle de jeux](images/jeux.jpg) | ![La roulette](images/roulette.jpg) |
-| ![Un ticket à gratter et la liste](images/tickets.jpg) | ![Le marché La Bonne Mouette](images/marche.jpg) |
+| ![Un ticket à gratter et la liste](images/tickets.jpg) | ![La scanneuse et la pile de tickets gagnants](images/scanner.jpg) |
 
 Toutes les monnaies sont fictives : rien ne s'achète et rien ne se gagne en argent réel.
