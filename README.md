@@ -19,6 +19,7 @@
 - **Dix machines à sous** aux règles très différentes : jokers collants, grappes, avalanches, orbes multiplicateurs, relances à jackpots, livre mystère... avec tours gratuits et achat du bonus.
 - **16 autres jeux** en 3D : roulette avec son tapis complet, blackjack avec mains séparées, loto, pince à trésors, course de crabes...
 - **La Bonne Mouette**, un marché de petites annonces entre joueurs simulés : profils, vraies discussions où chacun a son caractère, négociation, quelques escrocs à repérer, et un service après-vente douteux pour réclamer réparation.
+- **142 succès** à paliers, du bronze au platine, avec récompenses et douze défis secrets.
 - **Un kiosque à faire grandir**, avec robots gratteurs, améliorations, album et huit monnaies frappées.
 
 | | |
