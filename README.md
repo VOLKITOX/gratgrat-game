@@ -14,14 +14,14 @@
 
 - **18 tickets à gratter à la main**, débloqués au fil de la partie, avec 8 finitions, de la carte classique à l'or, l'obsidienne et le cosmos.
 - **Une scanneuse à code-barres** pour encaisser sa pile de tickets gagnants, avec le reçu qui s'imprime.
-- **16 jeux de port et de fête foraine** : La Mouette, pousse-pièces, course de crabes, blackjack, vidéo poker, plinko, 421, pince à trésors, conteneurs aux enchères, loto, roulette, machine à sous, tombola du jour...
+- **Dix machines à sous** aux règles très différentes : jokers collants, grappes, avalanches, orbes multiplicateurs, relances à jackpots, livre mystère... avec tours gratuits et achat du bonus.
 - **La Bonne Mouette**, un marché de petites annonces entre joueurs simulés : profils, messages, négociation, et quelques escrocs à repérer.
 - **Un kiosque à faire grandir**, avec robots gratteurs, améliorations, album et huit monnaies frappées.
 
 | | |
 |---|---|
-| ![La salle de jeux](images/salle.jpg) | ![Un ticket à gratter et la liste](images/tickets.jpg) |
-| ![Le marché La Bonne Mouette](images/marche.jpg) | ![La Mouette, un multiplicateur qui grimpe](images/mouette.jpg) |
-| ![La table de blackjack](images/blackjack.jpg) | ![Le pousse-pièces](images/pousse.jpg) |
+| ![La salle des machines à sous](images/salle.jpg) | ![Meute Royale, jokers collants](images/slot-niche.jpg) |
+| ![Sucre Fou, grappes et avalanches](images/slot-sucre.jpg) | ![Perles du Dragon, relances et jackpots](images/slot-dragon.jpg) |
+| ![Un ticket à gratter et la liste](images/tickets.jpg) | ![Le marché La Bonne Mouette](images/marche.jpg) |
 
 Toutes les monnaies sont fictives : rien ne s'achète et rien ne se gagne en argent réel.
