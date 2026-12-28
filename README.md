@@ -13,6 +13,7 @@
 ## Le jeu
 
 - **18 tickets à gratter à la main**, débloqués au fil de la partie, avec 8 finitions, de la carte classique à l'or, l'obsidienne et le cosmos.
+- **Une scanneuse à code-barres** qui passe toute seule la pile de tickets gagnants, un par un, puis imprime le reçu.
 - **Des boîtes en carton**, une par ticket débloqué : les rabats s'ouvrent et une roulette de tickets défile pour en offrir un.
 - **Dix machines à sous** aux règles très différentes : jokers collants, grappes, avalanches, orbes multiplicateurs, relances à jackpots, livre mystère... avec tours gratuits et achat du bonus.
 - **16 autres jeux** en 3D : roulette avec son tapis complet, blackjack avec mains séparées, loto, pince à trésors, course de crabes...

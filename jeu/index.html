@@ -144,6 +144,7 @@ body.cas #gx{padding:0}#gx.play{display:none;overflow:hidden}body.hub #gx.play{g
 .sli{position:absolute;inset:0;overflow-y:auto;background:rgba(10,4,24,.94);color:#f6efff;z-index:3;padding:26px}.slx{max-width:860px;margin:auto}.slx h2{font:400 32px/1.1 "Lilita One",sans-serif;margin:0 0 12px;color:#ffd95a}.slx h3{margin:22px 0 10px;font-size:18px}.slx ol{margin:0;padding-left:22px;line-height:1.55;max-width:70ch}.slx li{margin:5px 0}.slx p{color:#cbbfe0;font-size:14px;margin:18px 0}.slp{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.slp div{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border-radius:16px;padding:10px}.slp canvas{width:68px;height:68px;flex:none}.slp span{font-size:14px;font-weight:700;line-height:1.4;font-variant-numeric:tabular-nums}.slp i{font-style:normal;color:#b9a8d8;display:inline-block;min-width:22px}.slx .b.y{background:#ffd95a;color:#2a1004}
 @media(max-width:1080px){.slg{grid-template-columns:repeat(4,minmax(0,1fr))}.slv{min-width:110px;padding-inline:12px}.slb{gap:10px;padding-inline:10px}}
 body.cas #stage{position:absolute;inset:68px 0 0;margin:0}
+.asc.nst{position:static;margin-top:0;padding-top:0}
 /* tapis de roulette */
 #rt{display:none}body.rlt #rt{position:absolute;inset:68px 16px 12px;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:10px;pointer-events:none;z-index:2;--ch:clamp(30px,6vh,58px)}body.menu #rt{display:none!important}
 body.rlt aside{display:none}body.rlt #stage{position:absolute;inset:68px 16px auto;height:calc(100% - 80px - var(--rh,360px));margin:0}
@@ -323,12 +324,12 @@ const UP=[
  {id:'hand',n:'Main automatique',d:l=>l?`Gratte seule, vitesse ${l}`:'Gratte les tickets à votre place',c:800,g:4,max:6}
 ];
 const fmt1=n=>n<10?(Math.round(n*100)/100).toLocaleString('fr-FR'):n<100?(Math.round(n*10)/10).toLocaleString('fr-FR'):fmt(n);
-const fresh=()=>({v:1,tv:2,skin:'grat',skins:{grat:1},rente:0,jack:2.5e6,qty:1,all:0,game:'wheel',book:null,inv:[],bx:0,bxp:0,seen:{trefle:1},tomb:{d:0,n:0},mk:{k:0,list:[],ads:[],inc:[],log:[],ok:0,bad:0},loto:{slot:0,j:Math.floor(Date.now()/6e5),g:[],h:[],res:null},m:10,run:0,stars:0,up:{},alb:{},pend:0,last:0,first:1,mute:0,auto:0,n:0,t:Date.now()});
+const fresh=()=>({v:1,tv:2,skin:'grat',skins:{grat:1},rente:0,jack:2.5e6,qty:1,all:0,game:'wheel',book:null,inv:[],win:[],bx:0,bxp:0,seen:{trefle:1},tomb:{d:0,n:0},mk:{k:0,list:[],ads:[],inc:[],log:[],ok:0,bad:0},loto:{slot:0,j:Math.floor(Date.now()/6e5),g:[],h:[],res:null},m:10,run:0,stars:0,up:{},alb:{},pend:0,last:0,first:1,mute:0,auto:0,n:0,t:Date.now()});
 let S=fresh();
 // anciennes parties : pile à scanner payée, scanner automatique et carnet entamé remboursés, boîtes offertes
 const old40=o=>{let n=0;if(Array.isArray(o.win))for(const w of o.win)n+=Math.max(0,+(w&&w.v)||0);const l=Math.min(6,(o.up&&+o.up.scan)||0);for(let i=0;i<l;i++)n+=Math.floor(500*Math.pow(3,i));const b=o.book,t=b&&T.find(t=>t.id===b.id);if(t)n+=Math.round(t.p*clamp(+b.left||0,0,9)*.96);return n};
 const KEY='kiosque-a-gratter';
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===1){S=Object.assign(S,o);if(o.ads){S.m+=o.ads.reduce((a,x)=>a+(+x.pr||0),0);delete S.ads;delete S.log}if(!o.seen)for(const t of T)if(o.run>=t.need)S.seen[t.id]=1;const pd=old40(o);S.m+=pd;S.run+=pd;S.book=null;delete S.win;delete S.nsc;delete S.nrc;delete S.up.scan;if(o.bx===undefined){const L=T.filter(t=>S.stars>0&&t.p<=25||S.run>=t.need);L.forEach(t=>S.seen[t.id]=1);S.bx=Math.min(5,L.length-1)}if(S.bxp&&T.some(t=>t.id===S.bxp.id))S.inv.push(S.bxp);S.bxp=0;if(!o.tv)S.last=Math.max(0,T.findIndex(t=>t.id===['trefle','mouette','pirate','dragon','nova','prisme'][o.last]))}}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===1){S=Object.assign(S,o);if(o.ads){S.m+=o.ads.reduce((a,x)=>a+(+x.pr||0),0);delete S.ads;delete S.log}if(!o.seen)for(const t of T)if(o.run>=t.need)S.seen[t.id]=1;const pd=old40({...o,win:0});S.m+=pd;S.run+=pd;S.book=null;S.win=(Array.isArray(o.win)?o.win:[]).filter(w=>w&&w.v>0&&RAR[w.r|0]&&T.some(t=>t.id===w.id));delete S.nsc;delete S.up.scan;if(o.bx===undefined){const L=T.filter(t=>S.stars>0&&t.p<=25||S.run>=t.need);L.forEach(t=>S.seen[t.id]=1);S.bx=Math.min(5,L.length-1)}if(S.bxp&&T.some(t=>t.id===S.bxp.id))S.inv.push(S.bxp);S.bxp=0;if(!o.tv)S.last=Math.max(0,T.findIndex(t=>t.id===['trefle','mouette','pirate','dragon','nova','prisme'][o.last]))}}catch(e){}
 const save=()=>{S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 // les tickets restent perdants en moyenne ; étoiles et album poussent surtout les revenus fixes
 const lv=k=>Math.min(S.up[k]||0,UP.find(u=>u.id===k).max),nAlb=()=>Object.keys(S.alb).length,gainX=()=>(1+.02*lv('gain'))*(1+Math.min(.08,.008*S.stars))*(1+Math.min(.08,.001*nAlb())),incX=()=>(1+.1*S.stars)*(1+.01*nAlb());
@@ -339,7 +340,7 @@ const cost=u=>Math.floor(u.c*Math.pow(u.g,lv(u.id)));
 const income=()=>botRate(lv('bot'))+(S.rente||0);
 const earn=n=>{S.m+=n;S.run+=n};
 const starGain=()=>S.run<1e5?0:Math.floor(Math.sqrt(S.run/1e5));
-if(S.pend)earn(S.pend);if(S.held)earn(S.held);if(S.slw)earn(S.slw);if(S.rlw)earn(S.rlw);S.slw=S.rlw=0;S.pend=S.held=0;
+if(S.pend)S.win.push({id:T[S.last||0].id,r:0,v:S.pend});if(S.held)earn(S.held);if(S.slw)earn(S.slw);if(S.rlw)earn(S.rlw);S.slw=S.rlw=0;S.pend=S.held=0;
 let away=Math.min(7200,(Date.now()-S.t)/1000)*income();if(away>=1)earn(away);else away=0;
 
 /* ───────── Dessin low-poly 2D ───────── */
@@ -510,7 +511,7 @@ const btn=(html,cls,fn,off)=>{const b=document.createElement('button');b.classNa
 const gate2=(b,f)=>{if(!f())b.setAttribute('aria-disabled','true');return b};
 const watch=[];
 // affiche le jeu ou le ticket qui correspond à l'onglet ; rappelé à chaque image tant que la scène est occupée
-function sync(){if(tab!=='tickets'&&!busy)boxOn=false;const w=tab==='jeux'||tab==='casino'?S.game:tab==='album'?'album':boxOn?'carton':mode==='coin'?'coin':'card';if(w===mode)return true;if(busy)return false;if(S.pend&&w!=='card')cash();setMode(w);if(w==='sport'&&!sportA)board();if(w==='plinko')pkBins();if(w==='album')albSet();acts();return true}
+function sync(){if(tab!=='tickets'&&!busy)boxOn=false;if(tab!=='tickets')scanOn=false;const w=tab==='jeux'||tab==='casino'?S.game:tab==='album'?'album':scanOn?'scan':boxOn?'carton':mode==='coin'?'coin':'card';if(w===mode)return true;if(busy)return false;if(S.pend&&w!=='card')cash();setMode(w);if(w==='sport'&&!sportA)board();if(w==='plinko')pkBins();if(w==='album')albSet();acts();return true}
 const gate=(b,f)=>{watch.push([b,f]);b.setAttribute('aria-disabled',f()?'false':'true');return b};
 const open=t=>S.stars>0&&t.p<=25||S.run>=t.need;
 let shown='',asub='cartes';
@@ -542,9 +543,10 @@ let sure=false;const ask=()=>{sure=true;acts()};
 function acts(){
  const A=$('acts');A.textContent='';A.className=GM[mode]&&!G2[mode]&&!sure?'top':'';const say=s=>{const p=document.createElement('p');p.innerHTML='<span>'+s+'</span>';A.append(p)};
  $('tag').hidden=true;
-  if(sure){say('Vendre le kiosque ? Bourse et atelier repartent à zéro.');A.append(btn('Vendre, +'+starGain()+' étoiles','b r',()=>{const g=starGain();sure=false;const o=S;S=fresh();S.stars=o.stars+g;S.alb=o.alb;for(const k of['skin','skins','jack','qty','all','game','loto','mk','inv','tomb','bx'])S[k]=o[k];S.mute=o.mute;S.first=0;save();setMode('card');deal(0);panel();win('+'+g+' étoiles',4)}),btn('Garder','b',()=>{sure=false;acts()}));return}
- if(mode==='coin'){if(busy)return;if(S.pend){say('En jeu : '+coin+fmt(S.pend)+(streak?' · série de '+streak:'')+'. Pile ou face ?');if(streak<6)A.append(btn('Pile','b r',()=>toss(0)),btn('Face','b r',()=>toss(1)));A.append(btn('Encaisser','b y',cash))}return}
+  if(sure){say('Vendre le kiosque ? Bourse, atelier et tickets à scanner repartent à zéro.');A.append(btn('Vendre, +'+starGain()+' étoiles','b r',()=>{const g=starGain();sure=false;const o=S;S=fresh();S.stars=o.stars+g;S.alb=o.alb;for(const k of['skin','skins','jack','qty','all','game','loto','mk','inv','tomb','bx'])S[k]=o[k];S.mute=o.mute;S.first=0;save();setMode('card');deal(0);panel();win('+'+g+' étoiles',4)}),btn('Garder','b',()=>{sure=false;acts()}));return}
+ if(mode==='coin'){if(busy)return;if(S.pend){say('En jeu : '+coin+fmt(S.pend)+(streak?' · série de '+streak:'')+'. Pile ou face ?');if(streak<6)A.append(btn('Pile','b r',()=>toss(0)),btn('Face','b r',()=>toss(1)));A.append(btn('Garder','b y',cash))}return}
  if(mode==='carton'){cartonActs(A,say);return}
+ if(mode==='scan'){const f=btn('Accélérer','b',scanGo);f.setAttribute('aria-pressed',!!sc.fast);if(sc.fast)f.classList.add('y');A.append(f,btn('Retour aux tickets','b',scanEnd));return}
  if(mode==='album'){if(asub==='cartes'){if(alb)say(T[alb.i].n+' · '+RAR[alb.r].n+(RAR[alb.r].x>1?', gains ×'+RAR[alb.r].x:''));else say('Votre album est vide')}return}
  if(G2[mode]){G2[mode].A&&G2[mode].A(A,say);return}
  if(GM[mode]){if(mode==='sport'&&sportL&&!busy)say(sportL);if(mode==='loto'&&!busy&&S.loto.res)A.append(btn('Voir le tirage','b y',lplay));if(busy||!card||card.done)return;return}
@@ -553,14 +555,15 @@ function acts(){
  const autoB=()=>{if(!lv('hand'))return;const b=btn('Auto','b',()=>{S.auto=S.auto?0:1;save();acts()});b.setAttribute('aria-pressed',!!S.auto);A.append(b)};
  if(card.demo){say('Inclinez la carte');A.append(btn('Fermer','b',()=>deal(S.last||0,1)));return}
  if(!card.done){if(!card.touched)say(card.pack?'Grattez-en un, les dix se révèlent ensuite':'Frottez pour gratter');if(t.mode==='lagon'&&card.o.k){say('Cagnotte : '+coin+fmt(card.o.win*RAR[card.r].x));A.append(btn('Arrêter là','b y',finish))}if(canSell())A.append(btn('Revendre','b',()=>sellNow('card')));if(canSell()&&!card.pack&&S.inv.length<24)A.append(btn('Mettre de côté','b',()=>{stock(t.id,card.r);card.done=1;card.out=.001;card.kept=1;S.held=0;sinceDone=-.6;coinTool.visible=false;beep(520,0,.08);beep(700,.08,.12);save();panel();acts()}));A.append(btn(card.pack?'Jeter le carnet':'Jeter le ticket','b',toss_out));autoB();return}
- const many=card.pack&&card.wins?' · '+card.wins+' sur 10':'';if(card.won&&!card.out)say('Gagné : '+coin+fmt(card.won)+many);
- {if(card.lost)say(card.bust?'Un requin : cagnotte perdue':'Perdu');if(card.rate)say('Rente : +'+fmt1(card.rate)+' '+U(card.rate)+' par seconde, à vie'+many);if(card.out)say(card.kept===2?'Gains encaissés':card.kept?'Ticket mis de côté':card.sold?'En vente, un acheteur va se présenter':card.pack?'Carnet jeté':'Ticket jeté');
-  const u=S.m<1?T[0]:t,b=btn(S.m<1?'Ticket offert':(S.qty===10?'Nouveau carnet · ':'Rejouer · ')+coin+fmt(cst(t)),'b y',again);A.append(gate2(b,()=>can(u)));if(card.won&&!card.out&&S.m>=card.won)A.append(btn('Pile ou face','b',()=>{const v=card.won;card.won=0;S.m-=v;S.run-=v;S.pend=v;streak=0;save();setMode('coin');acts()}))}
+ const many=card.pack&&card.wins?' · '+card.wins+' sur 10':'';if(S.pend)say('Gagné : '+coin+fmt(S.pend)+many);
+ if(card.lost)say(card.bust?'Un requin : cagnotte perdue':'Perdu');if(card.rate)say('Rente : +'+fmt1(card.rate)+' '+U(card.rate)+' par seconde, à vie'+many);if(card.out)say(card.kept===2?'Ticket gagnant sur la pile':card.kept?'Ticket mis de côté':card.sold?'En vente, un acheteur va se présenter':card.pack?'Carnet jeté':'Ticket jeté');
+  const nw=S.win.length+(S.pend?(card.vals||[1]).length:0),sw=nw&&S.m<cst(t),u=S.m<1?T[0]:t;if(sw)A.append(btn('Scanner · '+nT(nw),'b y',scanOpen));else A.append(gate2(btn(S.m<1?'Ticket offert':(S.qty===10?'Nouveau carnet · ':'Rejouer · ')+coin+fmt(cst(t)),'b y',again),()=>can(u)));if(S.pend)A.append(btn('Pile ou face','b',()=>{streak=0;setMode('coin');acts()}));if(!sw&&nw)A.append(btn('Scanner · '+nw,'b',scanOpen))
  autoB()}
 const pop=s=>{const p=$('pop');p.textContent=s;p.classList.remove('go');void p.offsetWidth;p.classList.add('go')};
 const win=(s,n)=>{pop(s);jingle(3+n);burst(18+n*22);if(n>2&&!calm)shake=.25};
-function cash(){ // après un pile ou face : on range les gains
- if(!S.pend)return;earn(S.pend);S.pend=0;beep(520,0,.07);beep(780,.07,.1);streak=0;if(card){card.won=0;card.lost=card.wins=0;if(!card.out){card.out=.001;card.kept=2;sinceDone=-.3}}save();setMode('card');panel();acts()}
+function cash(){ // le ticket gagnant part dans la pile à scanner
+ if(!S.pend)return;const n=S.pend,t=card?T[card.i]:T[S.last||0],L=card&&card.vals&&card.vals.length?card.vals:[{r:card?card.r:0,v:n}],k=n/L.reduce((a,x)=>a+x.v,0);S.pend=0;L.forEach(x=>S.win.push({id:t.id,r:x.r,v:Math.max(1,Math.round(x.v*k))}));while(S.win.length>300){const a=S.win.shift();S.win[0].v+=a.v}
+ beep(520,0,.07);beep(780,.07,.1);streak=0;if(card){card.lost=card.wins=0;card.vals=null;if(!card.out){card.out=.001;card.kept=2;sinceDone=-.3}}save();setMode('card');panel();acts()}
 const cst=t=>S.qty===10?Math.ceil(t.p*9.6):t.p,can=t=>open(t)&&!(S.qty===10&&t.mode==='lagon'&&S.m>=1)&&(S.m>=cst(t)||t.p===1&&S.m<1);
 function buy(i){const t=T[i];if(busy||tab==='casino'||!can(t))return;if(tab==='jeux'||tab==='album'){tab='tickets';sync()}if(busyCard())return;const free=S.m<1&&!S.pend;if(S.pend)cash();
  const c=free?0:cst(t),book=S.qty===10&&!free,all=book;S.m-=c;S.jack+=c*.04;S.last=i;S.n+=book?10:1;
@@ -703,6 +706,16 @@ function world(){
   const sg=new TH.SphereGeometry(1,9,7),mk=(n,ch)=>{const c=canv(256,128),q=c.getContext('2d');q.fillStyle=ch?'#f0a92a':n<11?'#e2493c':n<21?'#26a07f':'#3f6fd8';q.fillRect(0,0,256,128);[64,192].forEach(x=>{q.fillStyle='#fffaf0';q.beginPath();q.ellipse(x,64,25,34,0,0,7);q.fill();q.save();q.translate(x,65);q.scale(.72,1);text(q,n,0,0,46,{c:'#17181a'});q.restore()});const t=new TH.CanvasTexture(c);t.colorSpace=TH.SRGBColorSpace;t.anisotropy=4;const m=new TH.Mesh(sg,new TH.MeshLambertMaterial({map:t,flatShading:true}));m.castShadow=true;loto.add(m);const g=ch?{x:1.2,y:-.3,R:.5}:{x:-.42,y:.2,R:1.02};return{n,ch,m,g,r:.125,p:V(g.x+(R()-.5)*g.R*.8,g.y-g.R*.3*R(),(R()-.5)*g.R*.8),v:V(0,0,0),w:V(R()*4-2,R()*4-2,R()*4-2)}};
   for(let n=1;n<31;n++)lotoB.push(mk(n));for(let n=1;n<6;n++)lotoB.push(mk(n,1))}
  const grp=k=>{const g=new TH.Group();scene.add(g);return GR[k]=g};
+ {// passage au scanner : pile de tickets et scanneuse à main
+  const g=grp('scan'),none=new TH.DataTexture(new Uint8Array(4),1,1);none.needsUpdate=true;g.none=none;const tk=()=>{const m=new TH.Mesh(cardG.mesh.geometry,cardM.clone());m.visible=false;m.k='';g.add(m);return m};g.L=Array.from({length:9},tk);g.Rr=Array.from({length:8},tk);g.F=Array.from({length:4},()=>{const m=tk();m.t=9;return m});g.so=soft(0);g.add(g.so);
+  // la scanneuse regarde vers +z
+  const n=new TH.Group();g.add(n);g.gun=n;const A=(geo,m,x,y,z,rx=0)=>{const o=M(geo,m,x,y,z,n);o.rotation.x=rx;o.castShadow=false;return o},body=lac('#2a2e38',.35),tap=new TH.CylinderGeometry(.36,.27,.72,8,1);tap.rotateY(PI/8);tap.rotateX(PI/2);tap.scale(1.05,.62,1);A(tap,body,0,.02,.02);
+  const bk=new TH.CylinderGeometry(.27,.17,.16,8,1);bk.rotateY(PI/8);bk.rotateX(PI/2);bk.scale(1.05,.62,1);A(bk,body,0,.02,-.42);const nz=new TH.CylinderGeometry(.41,.38,.13,8,1);nz.rotateY(PI/8);nz.rotateX(PI/2);nz.scale(1.05,.64,1);A(nz,ruby,0,.02,.42);A(box(.52,.2,.02),new TH.MeshBasicMaterial({color:'#5c0f12'}),0,.02,.49);
+  const sh=shp([[-.13,0],[.15,0],[.13,-.42],[.1,-.86],[-.16,-.86],[-.15,-.42]]),hg=ext(sh,.17,.035);hg.translate(0,0,-.085);hg.rotateY(-PI/2);A(hg,body,0,-.08,-.12,.22);A(box(.1,.2,.07),gold,0,-.3,.1,-.15);A(box(.25,.06,.33),ruby,0,-.95,-.32,.22);
+  g.led=new TH.Mesh(ico(.045,1),new TH.MeshBasicMaterial({color:'#4fd18b'}));g.led.position.set(0,.2,-.2);n.add(g.led);
+  const cb=M(new TH.TubeGeometry(new TH.CatmullRomCurve3([V(0,-.95,-.32),V(.03,-1.3,-.5),V(.25,-1.8,-.55),V(.5,-2.6,-.5)]),14,.045,5),body,0,0,0,n);cb.castShadow=false;n.scale.setScalar(1.05);
+  g.la=new TH.Mesh(new TH.PlaneGeometry(1.15,.026),new TH.MeshBasicMaterial({color:'#ff3b28',transparent:true,depthWrite:false,depthTest:false}));g.la.renderOrder=6;g.add(g.la);
+  const bg=new TH.BufferGeometry();bg.setAttribute('position',new TH.BufferAttribute(new Float32Array(12),3));bg.setIndex([0,1,2,1,3,2]);g.fan=new TH.Mesh(bg,new TH.MeshBasicMaterial({color:'#ff4a35',transparent:true,opacity:.2,side:TH.DoubleSide,depthWrite:false,depthTest:false}));g.fan.frustumCulled=false;g.fan.renderOrder=5;g.add(g.fan)}
  {// boîte en carton et bande de tickets
   const g=grp('carton'),b=new TH.Group();g.add(b);g.bx=b;const K1=lp('#cf9f66'),K2=lp('#b98750'),K3=lp('#8f6538'),w=2.1,h=1.25,d=1.5,e=.05;
   const face=(()=>{const c=canv(512,304),q=c.getContext('2d');q.fillStyle='#cf9f66';q.fillRect(0,0,512,304);q.globalAlpha=.07;q.fillStyle='#5a3a18';for(let x=0;x<512;x+=9)q.fillRect(x,0,3,304);q.globalAlpha=.86;text(q,'GratGrat',256,138,92,{c:'#6b4522'});q.strokeStyle=q.fillStyle='#6b4522';q.lineWidth=7;[404,452].forEach(x=>{q.beginPath();q.moveTo(x,282);q.lineTo(x,236);q.moveTo(x-14,250);q.lineTo(x,234);q.lineTo(x+14,250);q.stroke()});q.drawImage(bars('GRATGRAT'),44,232,150,50);const t=new TH.CanvasTexture(c);t.colorSpace=TH.SRGBColorSpace;t.anisotropy=8;return new TH.MeshLambertMaterial({map:t})})();
@@ -778,7 +791,7 @@ const W12=[0,2,.5,1,0,3,.5,1,0,2,.5,1];
 function size(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;ren.setPixelRatio(CFG.q==='eco'?1:Math.min(devicePixelRatio||1,2));ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();zone(h);fit();if(ready&&(playing||fanG&&fanG.visible))ren.render(scene,cam)}
 // zone libre entre l'étiquette et les boutons, convertie en unités 3D
 let zH=3.1,zY=2.2,ready=false;const zone=h=>{const t=34,b=h<420?96:112;zH=Math.max(.3,(h-t-b)/h)*4.08*.97;zY=2.136+(b-t)/2/h*4.08};
-const GW={carton:4.4,wheel:3.5,slot:4.1,roul:4,sport:4.5,loto:4.4,table:4.4,crash:4.3,crab:4.5,plinko:3.5,dice:4.2,box:3.9,claw:3.2,tomb:3.6,push:4},BOT={carton:1,wheel:.9,tomb:.94,table:1.1,crash:.98,dice:1.12,box:1,crab:1.04,roul:1.04,claw:.78,plinko:.88,push:.9};
+const GW={scan:5.9,carton:4.4,wheel:3.5,slot:4.1,roul:4,sport:4.5,loto:4.4,table:4.4,crash:4.3,crab:4.5,plinko:3.5,dice:4.2,box:3.9,claw:3.2,tomb:3.6,push:4},BOT={scan:.96,carton:1,wheel:.9,tomb:.94,table:1.1,crash:.98,dice:1.12,box:1,crab:1.04,roul:1.04,claw:.78,plinko:.88,push:.9};
 let fitS=1,low=false;function fit(){const vw=2*5*Math.tan(22*PI/180)*cam.aspect;low=stage.clientHeight<480;fitS=card?Math.min(.96,zH/(T[card.i].h/286),vw*.93/(T[card.i].w/286)):1;for(const k in GW)if(GR[k])GR[k].scale.setScalar(Math.min(1,vw/GW[k])*(BOT[k]||1)*(k==='roul'&&ready&&rtOn()?1.12:1))}
 const mx4=()=>new TH.Matrix4();
 const COL=['#ffc928','#f0523a','#fff3dc','#2fc48c','#4aa8ff'];
@@ -829,23 +842,23 @@ function turnTo(on,now){turn.on=on;if(now)turn.v=0;stage.classList.toggle('turne
 const canTurn=()=>tab!=='marche'&&(mode==='card'&&card&&!card.out||mode==='album'&&asub==='cartes'&&!!alb);
 // b : 0 recto, 1 verso ; le verso prend toute la hauteur pour rester lisible
 function turnApply(g,rot,w,h){const u=turn.v,b=u*u*(3-2*u);if(!b)return;const k=Math.min(4.08*.965/h,2*5*Math.tan(22*PI/180)*cam.aspect*.95/w)*.925;g.position.x*=1-b;g.position.y+=(2.18-g.position.y)*b;g.position.z+=.35*b+Math.sin(b*PI)*w*.55;g.scale.setScalar(g.scale.x+(k-g.scale.x)*b);rot.x+=(-.15+ty*.25-rot.x)*b;rot.y+=PI*b-tx*.6*b}
-function newCard(i,r,x){boxOn=false;bxA=null;const t=T[i];card={i,r,done:0,touched:0,cells:t.cells.map(()=>({n:0,s:new Uint8Array(49)})),fc:null,a:0,...x};
+function newCard(i,r,x){scanOn=boxOn=false;bxA=null;const t=T[i];card={i,r,done:0,touched:0,cells:t.cells.map(()=>({n:0,s:new Uint8Array(49)})),fc:null,a:0,...x};
  const o=x.o||roll(t);card.o=o;const f=foil(t);if(x.demo){card.done=1;}card.fc=f;card.g=f.getContext('2d');tex(t,artwork(t,o,r),f);anim=0;auto=0;sinceDone=0;fit();beep(300,0,.06);beep(420,.05,.08)}
 const decks=()=>card.pack?card.pack.map((c,k)=>({...c,k,u:k?pool[k-1].material.uniforms:cardM.uniforms})):[{o:card.o,r:card.r,k:0,u:cardM.uniforms}];
 function wipe(j){const t=T[card.i],z=t.cells[j],c=card.cells[j];if(c.done)return;c.done=1;const g=card.g;g.save();g.globalCompositeOperation='destination-out';shape(g,t,z,5);g.fill();g.restore();cardM.uniforms.tF.value.needsUpdate=true;const w=cardG.mesh.localToWorld(V((z.x+z.w/2)/t.w-.5,.5-(z.y+z.h/2)/t.h,.03));for(let i=0;i<5;i++)emit(w.x,w.y,w.z,t.foil[i%2],1.6,.9);beep(card.o.hit.includes(j)?880:520,0,.09,.07);
  if(t.mark)for(const d of decks()){const x=d.u.tA.value;if(t.mark(x.image.getContext('2d'),t,d.o,j)){x.needsUpdate=true;if(!d.k)beep(740,.05,.12,.08)}}
  if(t.mode==='lagon'){const o=card.o;if(o.q[j].s==='requin'){o.win=0;o.hit=[j];card.bust=1;finish();return}o.k++;o.win=px(t,LAG(o.k));o.hit.push(j);beep(520+o.k*90,.05,.12,.09);if(o.k===9)finish();else acts();return}
  if(card.cells.every(q=>q.done))finish()}
-function finish(){const t=T[card.i];card.done=1;sinceDone=0;S.held=0;coinTool.visible=false;let n=0,rate=0,wins=0,jp=0;
+function finish(){const t=T[card.i];card.done=1;sinceDone=0;S.held=0;coinTool.visible=false;let n=0,rate=0,wins=0,jp=0;const vals=[];
  if(t.mode==='lagon'){const g=card.g;g.save();g.globalCompositeOperation='destination-out';g.globalAlpha=.72;g.fillRect(0,0,t.w,t.h);g.restore();cardM.uniforms.tF.value.needsUpdate=true}
- for(const d of decks()){const o=d.o,X=RAR[d.r].x;let v=o.win*o.x*X;if(o.jack){v=S.jack;S.jack=2.5e6;jp=1}if(o.rate)rate+=o.rate*X;n+=v;const ok=v||o.rate;if(ok)wins++;
+ for(const d of decks()){const o=d.o,X=RAR[d.r].x;let v=o.win*o.x*X;if(o.jack){v=S.jack;S.jack=2.5e6;jp=1}if(o.rate)rate+=o.rate*X;n+=v;if(v)vals.push({r:d.r,v});const ok=v||o.rate;if(ok)wins++;
   const a=d.u.tA.value,g=a.image.getContext('2d');g.lineWidth=9;g.strokeStyle='#f0523a';if(ok||card.bust){o.hit.forEach(j=>{shape(g,t,t.cells[j],1);g.stroke()});(o.hl||[]).forEach(b=>{g.beginPath();g.roundRect(b[0],b[1],b[2],b[3],10);g.stroke()});if(o.x>1){shape(g,t,t.cells[t.cells.length-1],1);g.stroke()}}a.needsUpdate=true;if(card.pack)d.u.uDim.value=ok?0:.62;if(ok)d.u.uGlow.value=1}
- if(n)earn(n);card.won=n;S.rente+=rate;card.lost=!n&&!rate;card.rate=rate;card.wins=wins;
+ S.pend=n;card.vals=vals;S.rente+=rate;card.lost=!n&&!rate;card.rate=rate;card.wins=wins;
  if(n||rate){const m=n/(t.p*gainX()*(card.pack?10:1));win(jp?'JACKPOT !':rate?'+'+fmt1(rate)+' /s à vie':'+'+fmt(n),jp||rate||m>=50?4:m>=10?3:m>=3?1:0)}else{beep(196,0,.2,.08);beep(147,.13,.3,.08);if(card.bust)pop('Requin !')}save();acts()}
 function next(){if(tab==='casino'){CASINO.press();return} // Espace : encaisse si besoin, jette le ticket et en sort un nouveau
- if(turn.on){turnTo(false);return}if(mode==='carton'){cartonGo();return}if(tab==='marche'||mode==='album')return;if(G2[mode]){if(mode==='crash'&&cr&&!cr.out&&busy)crCash();else if(mode==='claw'&&cl)clStop();else if(!busy){const g=G2[mode];if(!g.ok||g.ok())g.go()}return}
+ if(turn.on){turnTo(false);return}if(mode==='scan'){scanGo();return}if(mode==='carton'){cartonGo();return}if(tab==='marche'||mode==='album')return;if(G2[mode]){if(mode==='crash'&&cr&&!cr.out&&busy)crCash();else if(mode==='claw'&&cl)clStop();else if(!busy){const g=G2[mode];if(!g.ok||g.ok())g.go()}return}
  if(busy||sure||!card&&!GM[mode]||card&&card.fast)return;if(mode==='coin'){if(S.pend)cash();return}if(mode==='wheel'){spin();return}if(mode==='slot'){pull();return}if(mode==='roul'){rtGo();return}if(mode==='sport'){playBet();return}if(mode==='loto')return;
- const me=card,i=me.demo?S.last:me.i;if(me.demo)me.done=1;if(S.pend)cash();const J=S.m<1?0:i;
+ const me=card,i=me.demo?S.last:me.i;if(me.demo)me.done=1;if(me.done&&S.m<cst(T[i])&&(S.win.length||S.pend)){scanOpen();return}if(S.pend)cash();const J=S.m<1?0:i;
  if(!me.out){if(me.done){me.out=.001;coinTool.visible=false;beep(420,0,.07,.07);beep(260,.07,.1,.07)}else toss_out()}
  me.fast=1;setTimeout(()=>{if(card!==me||busy||mode!=='card')return;if(S.book)fromBook();else if(can(T[J]))buy(J);else{me.fast=0;acts()}},me.out>.9?0:360)}
 function toss_out(){ // le ticket part à la poubelle, gain éventuel compris
@@ -1028,6 +1041,9 @@ const PAGES={
   pa.style.backgroundImage='url('+paper()+')';pa.innerHTML='<h3>GratGrat</h3><p class="ce">Kiosque du port, caisse 01<br>Reçu des nouveautés</p>'+ln('Date',now.toLocaleDateString('fr-FR'))+ln('Heure',now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))+ln('Ticket n°',v.replace('.','').padStart(6,'0'))+(nv?'<em class="stamp">Nouveau</em>':'')+
    NOTES.map(n=>'<hr><section><h4>'+n.n+'</h4>'+ln('Version '+n.v,n.d)+n.l.map(x=>ln(x[1],x[0],'it')).join('')+'</section>').join('')+'<hr class="db">'+ln('Articles',all.length)+[['Ajout','Ajouts'],['Mieux','Améliorations'],['Corrigé','Corrections'],['Équilibrage','Équilibrages']].filter(k=>nb(k[0])).map(k=>ln(k[1],nb(k[0]),'su')).join('')+ln('À payer','0 grat','to')+'<hr class="db">';
   pa.append(bars('GRATGRAT-'+v));pa.append(el('p','ce','GRATGRAT-'+v+'<br><br>Merci de votre visite, bonne chance !'));box.append(pa);b.append(box);if(!calm)for(let i=0;i<9;i++)beep(1700+(i%3)*160,i*.11,.035,.018,'square');box.focus({preventScroll:true})},
+ recu(b,o){head('Reçu',1);const now=new Date(),ln=(a,c,k='')=>`<div class="l ${k}"><span>${a}</span><b>${c}</b></div>`,no=String(o.no).padStart(6,'0'),G={};o.L.forEach(w=>{const k=w.id+w.r,e=G[k]||(G[k]={n:0,v:0,w});e.n++;e.v+=w.v});const box=el('div','sl'),pa=el('article','tk'),best=Math.max(...o.L.map(w=>w.v));pa.style.backgroundImage='url('+paper()+')';
+  pa.innerHTML='<h3>GratGrat</h3><p class="ce">Kiosque du port, caisse 01<br>Reçu de gains</p>'+ln('Date',now.toLocaleDateString('fr-FR'))+ln('Heure',now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))+ln('Reçu n°',no)+'<em class="stamp">Payé</em><hr>'+Object.values(G).sort((a,b)=>b.v-a.v).map(e=>ln(e.n+' x '+mname(e.w.id,e.w.r),fmt(e.v),'it')).join('')+'<hr class="db">'+ln('Tickets scannés',o.L.length)+(o.L.length>1?ln('Meilleur gain',fmt(best),'su'):'')+ln('Versé',fmt(o.tot)+' '+U(o.tot),'to')+ln('Bourse',fmt(S.m)+' '+U(S.m))+'<hr class="db">';
+  pa.append(bars('GRATGRAT-'+no));pa.append(el('p','ce','GRATGRAT-'+no+'<br><br>Merci de votre visite, bonne chance !'));box.append(pa);b.append(box);$('dh').querySelector('button').textContent='Prendre le reçu';if(!calm)for(let i=0;i<9;i++)beep(1700+(i%3)*160,i*.11,.035,.018,'square')},
  reset(b){head('Tout effacer ?',1);b.append(el('p','','Vous avez '+fmt(S.m)+' '+U(S.m)+', '+Object.keys(S.alb).length+' cartes et '+S.stars+' étoiles. Tout sera perdu, sans retour possible.'));const L=el('div','ml');L.append(btn('Annuler','b y',back),btn('Tout effacer et recommencer','b r',()=>{if(busy){toast('Attendez la fin de la partie en cours.',1);return}resetAll();play()}));b.append(L)},
  load(b,o){head('Charger cette partie ?',1);b.append(el('p','','Elle contient '+fmt(o.m)+' et '+Object.keys(o.alb).length+' cartes. Elle remplacera votre partie actuelle.'));const L=el('div','ml');L.append(btn('Annuler','b y',back),btn('Remplacer ma partie','b r',()=>{if(busy)return;clean(o);play()}));b.append(L)},
  guide(b,id){const it=GUIDE().find(g=>g.id===id);if(!it){head('Guide des jeux',1);let c='';GUIDE().forEach(g=>{if(g.cat!==c){c=g.cat;b.append(el('h3','',c));b.append(el('div','gl'))}const x=btn('','gi',()=>view('guide',g.id));x.append(g.pic(),el('span','',g.n));b.lastChild.append(x)});return}
@@ -1035,8 +1051,8 @@ const PAGES={
 };
 function head(t,bk){const h=$('dh');h.textContent='';h.append(el('h2','',t));const x=btn(bk&&stack.length>1?'Retour':playing&&!bk?'Fermer':'Retour','b',back);if(bk)h.append(x)}
 function draw(){const[v,a]=stack[stack.length-1],b=$('db');$('dlg').hidden=false;b.textContent='';$('dlg').className=v==='recu'?'notes recu':v;PAGES[v](b,a);b.scrollTop=0;const f=b.querySelector('.y')||$('dh').querySelector('button')||b.querySelector('button');f&&f.focus({preventScroll:true})}
-const here=()=>GM[mode]?mode:mode==='album'?'rare':mode==='carton'?'cartons':mode==='coin'?'quitte':card?T[card.i].id:null;
-function fresh2(){rtB={};rtS=[];rtOld=rtX=rtA=0;rtW=-1;rtE=false;streak=0;slotW=null;roulL=null;sportL='';lotoShow=null;lsel=new Set();lch=0;bet=.1;betX=0;tab='tickets';alb=null;boxOn=false;bxA=null;hub=true;bj=vp=hl=cr=race=di=au=cl=to=null;pbl=[];pc=[];csel=[];mitem=mchat=mpick=null;hud('');sure=false;away=0;card=null;stackN2();wear();setMode('card');muteUI()}
+const here=()=>GM[mode]?mode:mode==='album'?'rare':mode==='carton'?'cartons':mode==='scan'?'scan':mode==='coin'?'quitte':card?T[card.i].id:null;
+function fresh2(){rtB={};rtS=[];rtOld=rtX=rtA=0;rtW=-1;rtE=false;streak=0;slotW=null;roulL=null;sportL='';lotoShow=null;lsel=new Set();lch=0;bet=.1;betX=0;tab='tickets';alb=null;scanOn=boxOn=false;bxA=null;hub=true;bj=vp=hl=cr=race=di=au=cl=to=null;pbl=[];pc=[];csel=[];mitem=mchat=mpick=null;hud('');sure=false;away=0;card=null;stackN2();wear();setMode('card');muteUI()}
 const stackN2=()=>{pool.forEach(m=>m.visible=false)};
 function resetAll(){const mu=S.mute;S=fresh();S.mute=mu;fresh2();deal(0);save()}
 const num=x=>Number.isFinite(+x)&&+x>=0?+x:0;
@@ -1051,6 +1067,7 @@ function menuTick(dt,t){for(const g of[cardG,flip,...Object.values(GR),shC,shF,c
  cam.position.set(0,2.9,7.2);cam.lookAt(0,1.8,0);coinP.visible=parts.visible=false;ren.render(scene,cam)}
 /* nouveautés : ajouter la version la plus récente en haut de la liste */
 const NOTES=[
+ {v:'4.4',d:'28 décembre 2026',n:'Bip, bip, bip',l:[['Retour','La pile de tickets gagnants et la scanneuse. Elle travaille toute seule : les tickets passent un par un, de plus en plus vite.'],['Retour','Le reçu à la fin du scan.']]},
  {v:'4.3',d:'28 décembre 2026',n:'Tapis',l:[['Ajout','« Tout miser » et une somme de votre choix dans les jeux, à la roulette et sur les machines à sous. On peut écrire 12k ou 2,5M.']]},
  {v:'4.2',d:'28 décembre 2026',n:'Le tapis et le guichet',l:[['Ajout','Marché : un service après-vente pour les arnaques, avec ses conseillers douteux et vos demandes grotesques. Virement fou, caisse de tickets, mouette de garde...'],['Ajout','Roulette : le tapis complet, avec jetons, chevaux, carrés, transversales, sixains, colonnes et douzaines.'],['Ajout','Blackjack : séparez deux cartes de même valeur, jusqu’à quatre mains.']]},
  {v:'4.1',d:'28 décembre 2026',n:'Les cartons',l:[['Ajout','Chaque ticket débloqué offre une boîte en carton. Ouvrez-la : une roulette de tickets en sort.'],['Ajout','De vraies discussions au marché : chacun son caractère, ses réponses et ses questions. On peut aussi écrire aux vendeurs.'],['Changement','Les gains arrivent tout seuls dans la bourse. Le scanner disparaît, son amélioration est remboursée.'],['Changement','Le carnet ×10 s’ouvre toujours d’un coup.'],['Retour','Les seize autres jeux reviennent dans l’onglet Jeux. Les machines à sous ont leur propre onglet, Casino.']]},
@@ -1121,6 +1138,7 @@ function GUIDE(){const th=t=>big=>{if(!big)return thumb(t);const c=canv(t.w/1.6|
  {for(const k in CASINO.SLT){const X=CASINO.SLT[k];g('Machines à sous','sl-'+k,X.n,CASINO.pic(k),X.h+'.',X.r)}}
  g('Le kiosque','etagere','Les tickets',th(T[0]),'Acheter, gratter, recommencer.',['Touchez un ticket dans la liste pour l’acheter, à l’unité ou en carnet.','Les tickets verrouillés s’ouvrent quand vous avez gagné assez au total.','« Mettre de côté » garde un ticket non gratté dans votre réserve.'],null,null);
  g('Le kiosque','carnet','Carnets de 10',th(T[4]),'Acheter dix tickets d’un coup, à −4 %.',['Dans Tickets, choisissez « Carnet ×10 ».','Grattez le ticket du dessus : les dix s’étalent ensuite avec leurs résultats.','Le total est encaissé d’un coup.'],null,'Lagon Piégé se joue seulement à l’unité.');
+ g('Le kiosque','scan','Le scanner',sy('piece'),'Toucher l’argent des tickets gagnants.',['Chaque ticket gagnant rejoint la pile « À scanner ».','Lancez le scan quand vous voulez : la scanneuse passe les tickets un par un et chaque bip verse l’argent.','Espace accélère. Un reçu s’imprime à la fin.'],null,'Laissez grossir la pile : le scan prend de la vitesse à chaque ticket.');
  g('Le kiosque','cartons','Boîtes en carton',sy('coffre'),'Un ticket surprise dans chaque boîte.',['Chaque nouveau ticket débloqué vous offre une boîte.','Ouvrez-la depuis l’onglet Tickets : les rabats se lèvent et la bande de tickets défile.','Le ticket arrêté sous le repère rejoint votre réserve. À gratter, garder ou vendre.'],[['Brillante ou mieux','40 %']],'Le contenu est tiré parmi les tickets déjà débloqués, avec plus de finitions rares qu’au kiosque.');
  g('Le kiosque','vente','La Bonne Mouette',sy('mouette'),'Acheter et vendre des tickets entre joueurs simulés.',['Dans l’onglet Marché, choisissez un ticket à vendre et fixez votre prix.','Des acheteurs vous écrivent, chacun à sa manière. Discutez, négociez, posez vos questions, puis acceptez ou refusez.','Vous pouvez aussi écrire à un vendeur depuis son annonce.','Pour acheter : achat immédiat, achat protégé, ou une offre par annonce. Les bonnes affaires sont réelles, les pièges aussi.'],[['Frais de dépôt','3 %'],['Vente sécurisée','8 %'],['Achat sécurisé','+10 %']],'Signes d’arnaque : aucun avis, inscription récente, offre au-dessus de votre prix, paiement après réception.');
  g('Le kiosque','rare','Finitions rares',sy('prisme'),'Certains tickets sortent dans une finition qui multiplie les gains.',['La finition est tirée à l’impression, au hasard.','Chaque nouvelle carte rejoint l’album et augmente vos revenus fixes de 1 %.'],ORD.slice(1).map(k=>[RAR[k].n,'gains ×'+RAR[k].x]),'L’aimant holographique de l’Atelier les rend plus fréquentes.');
@@ -1256,17 +1274,47 @@ const G2={
  tomb:{n:'Tombola du jour',i:'trefle',info:'Un billet offert chaque jour. Revenez plusieurs jours de suite : le lot monte de 10 % par jour, jusqu’à tripler.',go:toGo,lab:'Tirer mon billet gratuit',nostake:1,ok:toFree,no:()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=Math.ceil((m-n)/6e4);return 'Prochain billet dans '+(s>59?Math.floor(s/60)+' h '+String(s%60).padStart(2,'0'):s+' min')},P(P,para){if(S.tomb.n)para('Série en cours : '+S.tomb.n+(S.tomb.n>1?' jours':' jour')+'.')},after(P){const d=el('div','lp'),b=toBase();d.innerHTML=TOP.map(e=>`<span>${e[2]}<b>${fmt(b*e[0])}</b></span>`).join('');P.append(d)}},
  push:{n:'Pousse-pièces',i:'piece',info:'Visez avec la souris ou le doigt et touchez la scène pour lâcher une pièce. Ce qui tombe devant est à vous, ce qui part sur les côtés est perdu.',go:()=>pcDrop(paim),lab:'Lâcher ',free:1,st:[.005,.01,.02]}
 };
-const TICK={table:tableTick,crash:crashTick,crab:crabTick,plinko:plinkoTick,dice:diceTick,box:boxTick,claw:clawTick,tomb:tombTick,push:pushTick,carton:cartonTick};
+const TICK={table:tableTick,crash:crashTick,crab:crabTick,plinko:plinkoTick,dice:diceTick,box:boxTick,claw:clawTick,tomb:tombTick,push:pushTick,carton:cartonTick,scan:scanTick};
 for(const k in G2)GM[k]=G2[k].n;
 const GI={loto:'boule',wheel:'nova',roul:'roulette',slot:'sept',sport:'ballon'},gk=m=>m==='album'&&asub==='pieces'?'coin':({bj:'table',vp:'table',hl:'table'})[m]||m;for(const k in G2)GI[k]=G2[k].i;
 const stock=(id,r)=>{S.inv.push({id,r});if(S.inv.length>24)S.inv.shift()};
 function listPanel(P,para,seg){
- {const w=el('div','asc'),d=el('span','','<b>Boîtes en carton</b>');d.append(el('small','',S.bx?nB(S.bx).replace(' en carton','')+' à ouvrir':'Une par ticket débloqué'));w.append(d,gate(btn('Ouvrir'+(S.bx>1?' · '+S.bx:''),'b y',cartonOpen),()=>S.bx>0&&!busy&&mode!=='carton'));P.append(w)}
+ {const w=el('div','asc'),d=el('span','','<b>À scanner</b>'),m=el('small','');live(m,()=>S.win.length?nT(S.win.length)+' · '+fmt(scSum())+' '+U(scSum()):'Aucun ticket gagnant');d.append(m);w.append(d,gate(btn('Scanner','b y',scanOpen),()=>S.win.length>0&&!busy&&mode!=='scan'));P.append(w)}
+ {const w=el('div','asc nst'),d=el('span','','<b>Boîtes en carton</b>');d.append(el('small','',S.bx?nB(S.bx).replace(' en carton','')+' à ouvrir':'Une par ticket débloqué'));w.append(d,gate(btn('Ouvrir'+(S.bx>1?' · '+S.bx:''),'b y',cartonOpen),()=>S.bx>0&&!busy&&mode!=='carton'));P.append(w)}
  seg([[1,'À l’unité'],[10,'Carnet ×10']],S.qty,v=>S.qty=v);
  if(S.inv.length){P.append(el('h3','sh','Mis de côté · '+S.inv.length));const z=el('div','rz');S.inv.forEach((v,k)=>{const q=T.find(x=>x.id===v.id),b=btn('','',()=>fromInv(k));b.append(thumb(q),el('span','','×'+RAR[v.r].x));b.title='Gratter : '+q.n+', '+RAR[v.r].n;b.setAttribute('aria-label',b.title+', gains ×'+RAR[v.r].x);z.append(b)});P.append(z)}
  let hid=0;T.forEach((t,i)=>{const o=open(t);if(!o&&++hid>3)return;const b=btn(`<span class="im"></span><span><h3>${o?t.n:'Verrouillé'}</h3><small>${o?t.rule:'Dès '+fmt(t.need)+' '+U(t.need)+' gagnés'}</small></span><span class="pr">${S.qty===10&&t.mode==='lagon'&&o?'À l’unité':fmt(cst(t))}</span>`,'t'+(o?'':' lock'),()=>buy(i));b.querySelector('.im').append(thumb(t));P.append(gate(b,()=>can(t)&&!busy))});
  if(hid>3)para('Et '+(hid-3)+' autre'+(hid>4?'s':'')+' ticket'+(hid>4?'s':'')+' à découvrir.');para((matchMedia('(hover:hover)').matches?'Espace : jeter le ticket et en sortir un nouveau. ':'')+'Bourse vide : le Trèfle Minute est offert.')}
 function fromInv(k){if(busy||busyCard())return;if(S.pend)cash();const v=S.inv.splice(k,1)[0],i=T.findIndex(t=>t.id===v.id);S.last=i;S.n++;setMode('card');deal(i,0,0,0,0,v.r);save();panel();acts()}
+/* ═════════ Tickets gagnants à scanner ═════════ */
+const scNew=()=>({q:0,all:true,fast:0,tot:0,n:0,dn:[],log:[],end:0,cd:.5,adv:0,x:1.3,y:-.6,ok:0});
+let scanOn=false,sc=scNew();const scTxs={},scSum=()=>S.win.reduce((a,w)=>a+w.v,0),nT=n=>n+' ticket'+(n>1?'s':'');
+// étiquette du code-barres, en pixels du ticket
+const scBar=t=>t.w>t.h?{x:30,y:488,w:390,h:92}:{x:28,y:702,w:370,h:104};
+function scTx(id){if(scTxs[id])return scTxs[id];const t=mt(id),c=canv(t.w,t.h),g=c.getContext('2d'),b=scBar(t);g.drawImage(printed(t),0,0);g.fillStyle='#fff';g.beginPath();g.roundRect(b.x,b.y,b.w,b.h,8);g.fill();g.drawImage(bars('GRATGRAT'),b.x+6,b.y+10,b.w-12,b.h-20);g.save();g.translate(t.w/2,t.h*(t.w>t.h?.55:.58));g.rotate(-.18);g.strokeStyle='#c8321f';g.fillStyle='#fffaf0';g.lineWidth=13;g.beginPath();g.roundRect(-215,-62,430,124,16);g.fill();g.stroke();text(g,'GAGNANT',0,4,86,{c:'#c8321f',max:390});g.restore();const x=new TH.CanvasTexture(c);x.colorSpace=TH.NoColorSpace;x.anisotropy=8;return scTxs[id]=x}
+function scSet(m,w,k=.94){m.visible=!!w;if(!w)return;const t=mt(w.id);m.scale.set(t.w/286*k,t.h/286*k,1);if(m.k===w.id+w.r)return;m.k=w.id+w.r;const u=m.material.uniforms;u.tA.value=scTx(w.id);u.tF.value=GR.scan.none;u.uR.value=w.r;u.uGlow.value=u.uDim.value=0;u.uA.value.set(t.w/286,t.h/286)}
+const scHud=()=>hud(sc.n?fmt(sc.tot)+' '+U(sc.tot):nT(S.win.length)+' à scanner','s');
+function scanOpen(){if(busy)return;if(S.pend)cash();if(!S.win.length||!scanFree())return;tab='tickets';scanOn=true;sc=scNew();sync();scHud();panel();acts()}
+function scanEnd(){const L=sc.log,tot=sc.tot;sc.log=[];scanOn=false;if(card&&card.out)deal(card.i,1);sync();panel();acts();if(!L.length)return;if(S.auto&&lv('hand')||L.length<3)toast(nT(L.length)+' scanné'+(L.length>1?'s':'')+' : +'+fmt(tot)+' '+U(tot));else{S.nrc=(S.nrc||0)+1;save();view('recu',{L,tot,no:S.nrc})}}
+const scanFree=()=>!card||card.done||card.demo||(pop('Grattez ou jetez'),beep(220,0,.12,.06),false);
+function scanGo(){sc.fast=sc.fast?0:1;acts()}
+function scanPay(w){earn(w.v);S.nsc=(S.nsc||0)+1;save()}
+// chaque ticket est posé un peu de travers, toujours de la même façon
+const scRot=w=>Math.sin(w.v*7.3+w.id.length*2.1)*.05,scA0=V(0,0,0),scB0=V(0,0,0);
+function scanTick(dt,t){const g=GR.scan,X=-.6,Y=.36,Z=.5,live0=mode==='scan';sc.cd-=dt;sc.adv*=Math.exp(-dt*11);
+ g.L.forEach((m,i)=>{const w=S.win[i];scSet(m,w);const n=i+sc.adv;m.position.set(X+n*.05+(w?Math.sin(w.v*3.1)*.03:0),Y+n*.045,Z-n*.07);m.rotation.set(-.1,0,w?scRot(w):0)});
+ const top=g.L[0],w0=S.win[0];g.so.visible=!!w0;if(w0){g.so.position.set(X+.05,Y-.12,Z-.75);g.so.scale.set(top.scale.x*1.06,top.scale.y*1.05,1);g.so.material.opacity=.36}
+ // visée : la souris, ou le code-barres quand la scanneuse travaille seule
+ g.updateMatrixWorld();let tx0=1.35,ty0=-.55;const self=sc.all||sc.q>0;let bx=0,by=0;if(w0){const k=mt(w0.id),b=scBar(k);bx=(b.x+b.w/2)/k.w-.5;by=.5-(b.y+b.h/2)/k.h}
+ if(self&&w0){scA0.set(bx,by,0);top.localToWorld(scA0);g.worldToLocal(scA0);tx0=scA0.x;ty0=scA0.y}else if(ptr.in&&live0){ray().setFromCamera(ptr,cam);const r=ray().ray,z=g.localToWorld(scA0.set(0,0,Z+.05)).z,d=(z-r.origin.z)/r.direction.z;scA0.copy(r.direction).multiplyScalar(d).add(r.origin);g.worldToLocal(scA0);tx0=clamp(scA0.x,-2.6,2.9);ty0=clamp(scA0.y,-2,2)}
+ const kf=1-Math.exp(-dt*(sc.fast?34:18+Math.min(14,sc.n)));sc.x+=(tx0-sc.x)*kf;sc.y+=(ty0-sc.y)*kf;const fire=live0&&(self?!!w0:ptr.d&&ptr.in);
+ const rec=Math.max(0,sc.ok-=dt);g.gun.position.set(sc.x+1.3,sc.y-.5+rec*.2,Z+1.35+rec*.35);g.gun.lookAt(g.localToWorld(scB0.set(sc.x,sc.y,Z)));g.led.material.color.set(rec>0?'#8dffb8':fire?'#ff5a3c':'#4fd18b');
+ g.la.visible=g.fan.visible=fire;g.la.position.set(sc.x,sc.y,Z+.06);g.la.material.opacity=.8+.2*Math.sin(t*40);if(fire){g.updateMatrixWorld();const P=g.fan.geometry.attributes.position;[-.2,.2].forEach((o,i)=>{scA0.set(o,.02,.5);g.gun.localToWorld(scA0);g.worldToLocal(scA0);P.setXYZ(i,scA0.x,scA0.y,scA0.z)});P.setXYZ(2,sc.x-.57,sc.y,Z+.06);P.setXYZ(3,sc.x+.57,sc.y,Z+.06);P.needsUpdate=true}
+ if(fire&&w0&&sc.cd<=0){scA0.set(sc.x,sc.y,Z);g.localToWorld(scA0);top.worldToLocal(scA0);if(Math.abs(scA0.x-bx)<.24&&Math.abs(scA0.y-by)<.062){S.win.shift();scanPay(w0);sc.tot+=w0.v;sc.n++;sc.log.push(w0);if(sc.q)sc.q--;sc.adv=1;sc.ok=.16;sc.end=0;sc.cd=(sc.fast?.09:Math.max(S.win.length>40?.08:.15,.52*Math.pow(.94,sc.n)));const F=g.F[sc.n%4];if(F.t<1)sc.dn.unshift(F.w);F.t=0;F.w=w0;scSet(F,w0);F.r0=scRot(w0);{const f=1500*Math.pow(1.0293,Math.min(16,sc.n));beep(f,0,.08,.08,'square');beep(f*1.335,.07,.06,.04,'square');beep(880+sc.n%5*110,.05,.12,.05)}if(sc.n===1)acts();pop('+'+fmt(w0.v));scHud();const p=g.localToWorld(V(sc.x,sc.y,Z+.2));for(let k=0;k<6;k++)emit(p.x,p.y,p.z,null,2,.8)}}
+ // ticket payé : il glisse sur la pile de droite
+ g.F.forEach(m=>{if(m.t>=1){m.visible=false;return}m.t+=dt/(sc.fast?.26:.44);if(m.t>=1){m.visible=false;sc.dn.unshift(m.w);sc.dn.length=Math.min(8,sc.dn.length);return}const u=m.t*m.t*(3-2*m.t);scSet(m,m.w,.94-.5*u);m.position.set(X+(2.45-X)*u,Y+(.75-Y)*u+Math.sin(u*PI)*.35,Z+.12+Math.sin(u*PI)*.4-u*.3);m.rotation.set(-.1,-u*.3,m.r0-u*.2)});
+ g.Rr.forEach((m,i)=>{const w=sc.dn[i];scSet(m,w,.44);if(!w)return;m.position.set(2.45+Math.sin(w.v*2.9)*.05,.75+Math.cos(w.v*2.1)*.04,.2-i*.05);m.rotation.set(-.1,-.3,Math.sin(w.v*1.7)*.12)});
+ [...g.F,...g.L,...g.Rr].forEach(m=>m.material.uniforms.uT.value=t);if(live0&&!w0&&g.F.every(m=>m.t>=1)&&(sc.end+=dt)>.75)scanEnd()}
 /* ═════════ Boîtes en carton ═════════ */
 // une boîte par ticket débloqué ; dedans, un ticket au hasard parmi ceux déjà ouverts
 let boxOn=false,bxA=null;const BXC=['#b3a68e','#3f9be0','#8b62e8','#e2559c','#9fb0c4','#e9a92f','#3a3348','#2b46c8'],BXN=46,bxTx={};
@@ -1274,7 +1322,7 @@ const bxTex=id=>{if(bxTx[id])return bxTx[id];const t=mt(id),c=canv(t.w/2|0,t.h/2
 const bxR=t=>{let z=R();for(const[k,q]of[[7,.0015],[6,.004],[3,.009],[5,.03],[2,.06],[4,.1],[1,.2]])if((z-=q)<0)return has(t,k)?k:t.min||0;return t.min||0},bxPick=()=>{const t=pick(T.filter(open));return{id:t.id,r:bxR(t)}};
 const nB=n=>n+' boîte'+(n>1?'s':'')+' en carton';
 function unlocks(){const L=T.filter(t=>open(t)&&!S.seen[t.id]);if(!L.length)return;L.forEach(t=>S.seen[t.id]=1);S.bx+=L.length;toast(L.length>1?L.length+' tickets débloqués. '+nB(L.length)+' à ouvrir.':'Nouveau ticket : '+L[0].n+'. Une boîte en carton vous attend.');jingle(3);save();if(tab==='tickets')panel()}
-function cartonOpen(){if(busy||busyCard())return;if(S.pend)cash();if(!S.bx)return;tab='tickets';boxOn=true;bxA={ph:0,t:0};sync();panel();acts()}
+function cartonOpen(){if(busy||busyCard())return;if(S.pend)cash();if(!S.bx)return;tab='tickets';scanOn=false;boxOn=true;bxA={ph:0,t:0};sync();panel();acts()}
 function cartonEnd(){if(busy)return;boxOn=false;bxA=null;if(card&&card.out)deal(card.i,1);sync();panel();acts()}
 function cartonGo(){if(busy)return;if(bxA&&bxA.ph===2){if(!S.bx){const k=S.inv.length-1;boxOn=false;bxA=null;sync();fromInv(k);return}bxA={ph:0,t:0,go:1}}if(!S.bx)return;if(S.inv.length>23){toast('Réserve pleine : grattez ou vendez un ticket d’abord.',1);return}
  const w=bxPick();S.bx--;S.bxp=w;const L=Array.from({length:BXN+7},(_,i)=>i===BXN?w:bxPick());for(let i=1;i<L.length;i++)if(i!==BXN&&L[i].id===L[i-1].id)L[i]=bxPick();if(R()<.5)L[BXN+1]=(()=>{const t=pick(T.filter(open).slice(-3));return{id:t.id,r:has(t,5)?5:bxR(t)}})();
@@ -1759,7 +1807,7 @@ function mkBuy(P,B,M,add){const s=add(B,'div','ms'),i=el('input');Object.assign(
  add(fs,'h3','fh','Finition');ORD.forEach(k=>{const n=M.list.filter(x=>x.r===k).length;if(n||mfin===k)fb(RAR[k].n,mfin===k,ct('fin',x=>x.r===k),()=>mfin=mfin===k?-1:k)})}
 
 /* ───────── Boucle ───────── */
-let last=0,ui=0,sv=0;const KG=['card','coin','wheel','slot','roul','sport','loto','table','crash','crab','plinko','dice','box','claw','tomb','push','album','carton'],K={carton:-1,album:-1,card:0,coin:-1,wheel:-1,slot:-1,roul:-1,sport:-1,loto:-1,table:-1,crash:-1,crab:-1,plinko:-1,dice:-1,box:-1,claw:-1,tomb:-1,push:-1};let tx=0,ty=0;
+let last=0,ui=0,sv=0;const KG=['card','coin','wheel','slot','roul','sport','loto','table','crash','crab','plinko','dice','box','claw','tomb','push','album','carton','scan'],K={scan:-1,carton:-1,album:-1,card:0,coin:-1,wheel:-1,slot:-1,roul:-1,sport:-1,loto:-1,table:-1,crash:-1,crab:-1,plinko:-1,dice:-1,box:-1,claw:-1,tomb:-1,push:-1};let tx=0,ty=0;
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!playing){if(fanG)menuTick(dt,now/1000)}else if(!paused){coinP.visible=parts.visible=true;tick(dt,now/1000)}}
 function tick(dt,t){
  sync();const inc=income();if(inc)earn(inc*dt);
@@ -1787,7 +1835,7 @@ function tick(dt,t){
  // main automatique
  if(lv('hand')&&S.auto&&mode==='card'&&card&&!card.demo&&!busy&&!ptr.d&&!sure&&!turn.v){
   if(!card.done&&anim>=1&&T[card.i].mode==='lagon'&&card.o.k>=3)finish();else if(!card.done&&anim>=1){const z=T[card.i].cells,j=card.cells.findIndex(c=>!c.done);if(j>=0){if(card.aj!==j){card.aj=j;card.a=0;lastS=null}card.a+=dt*(.7+lv('hand')*.65);const q=z[j],u=card.a%1.02,y=q.y+q.h*(.1+.8*u),x=q.x+q.w*(.5+.42*Math.sin(u*PI*7));if(card.a>2)wipe(j);else scratch(x,y);if(card&&!card.done)place({x:x/T[card.i].w,y:1-y/T[card.i].h})}}
-  else if(card.done){coinTool.visible=ptr.in&&coinTool.visible&&false;sinceDone+=dt;if(sinceDone>1.5-lv('hand')*.17){sinceDone=0;if(S.pend)cash();if(S.book)fromBook();else{const i=S.m<1?0:card.i;if(can(T[i]))buy(i)}}}}
+  else if(card.done){coinTool.visible=ptr.in&&coinTool.visible&&false;sinceDone+=dt;if(sinceDone>1.5-lv('hand')*.17){sinceDone=0;if(S.pend)cash();if(S.win.length&&(S.win.length>9||S.m<cst(T[card.i])))scanOpen();else if(S.book)fromBook();else{const i=S.m<1?0:card.i;if(can(T[i]))buy(i)}}}}
  // pile ou face, roue
  if(flipA){flipA.t+=dt/(calm?.6:1.5);const u=Math.min(1,flipA.t);flip.inner.rotation.x=flipA.from+(flipA.to-flipA.from)*(1-Math.pow(1-u,2.2));flip.position.y+=Math.sin(u*PI)*1.1;if(u>=1){const a=flipA;flipA=null;flip.inner.rotation.x=a.r?0:PI;tossed(a)}}else if(mode==='coin'||mode==='album')flip.rotation.y=Math.sin(t)*.25;
  shF.visible=flip.visible;{const h=flipA?Math.sin(Math.min(1,flipA.t)*PI):0;shF.position.set(-flip.rotation.y*.35+.03,1.98+K.coin*4.4-.14-h*.25,1.84-.9*Math.min(1,h*4));shF.scale.set(2.3*Math.cos(flip.rotation.y)*(1-h*.25),2.3*(1-h*.25),1);shF.material.opacity=.36*(1-h*.65)}
