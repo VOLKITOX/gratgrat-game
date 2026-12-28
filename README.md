@@ -15,8 +15,8 @@
 - **18 tickets à gratter à la main**, débloqués au fil de la partie, avec 8 finitions, de la carte classique à l'or, l'obsidienne et le cosmos.
 - **Des boîtes en carton**, une par ticket débloqué : les rabats s'ouvrent et une roulette de tickets défile pour en offrir un.
 - **Dix machines à sous** aux règles très différentes : jokers collants, grappes, avalanches, orbes multiplicateurs, relances à jackpots, livre mystère... avec tours gratuits et achat du bonus.
-- **16 autres jeux** en 3D, du loto à la roulette, de la pince à trésors à la course de crabes.
-- **La Bonne Mouette**, un marché de petites annonces entre joueurs simulés : profils, vraies discussions où chacun a son caractère, négociation, et quelques escrocs à repérer.
+- **16 autres jeux** en 3D : roulette avec son tapis complet, blackjack avec mains séparées, loto, pince à trésors, course de crabes...
+- **La Bonne Mouette**, un marché de petites annonces entre joueurs simulés : profils, vraies discussions où chacun a son caractère, négociation, quelques escrocs à repérer, et un service après-vente douteux pour réclamer réparation.
 - **Un kiosque à faire grandir**, avec robots gratteurs, améliorations, album et huit monnaies frappées.
 
 | | |
