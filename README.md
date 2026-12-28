@@ -12,6 +12,7 @@
 
 ## Le jeu
 
+- **Un monde low-poly en orbite** derrière tout le jeu, et une musique d'ambiance composée en direct, différente dans chaque onglet.
 - **18 tickets à gratter à la main**, débloqués au fil de la partie, avec 8 finitions, de la carte classique à l'or, l'obsidienne et le cosmos.
 - **Une scanneuse à code-barres** qui passe toute seule la pile de tickets gagnants, un par un, puis imprime le reçu. Tous les reçus sont archivés par session.
 - **Des boîtes en carton**, une par ticket débloqué : les rabats s'ouvrent et une roulette de tickets défile pour en offrir un.
