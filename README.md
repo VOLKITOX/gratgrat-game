@@ -16,8 +16,9 @@
 - **18 tickets à gratter à la main**, débloqués au fil de la partie, avec 8 finitions, de la carte classique à l'or, l'obsidienne et le cosmos.
 - **Un scan dans la main** : un laser lit chaque ticket gagnant, bip, l’argent est versé. Les reçus sont archivés par session.
 - **Des boîtes en carton**, une par ticket débloqué : les rabats s'ouvrent et une roulette de tickets défile pour en offrir un.
-- **Dix machines à sous** aux règles très différentes : jokers collants, grappes, avalanches, orbes multiplicateurs, relances à jackpots, livre mystère... avec tours gratuits et achat du bonus.
-- **16 autres jeux** en 3D : roulette avec son tapis complet, blackjack avec mains séparées, loto, course de crabes...
+- **Quinze machines à sous** aux règles très différentes : lave qui monte, casse de vingt coffres, pièces qui fusionnent, grille qui pousse, duels de jokers... avec tours gratuits, achat du bonus et du super bonus, mise bonus, quitte ou double et trois cagnottes communes.
+- **La Mouette** : elle décolle vers l'espace et le multiplicateur grimpe. Deux mises à la fois, vols en continu, et il faut encaisser avant qu'elle plonge.
+- **15 autres jeux** en 3D : roulette avec son tapis complet, blackjack avec mains séparées, loto, course de crabes...
 - **Cinq machines à pince** : une pince à trois doigts à diriger soi-même, 28 lots qui s'empilent et glissent pour de vrai, et une vitrine à compléter.
 - **La Bonne Mouette**, un marché de petites annonces entre joueurs simulés : profils, vraies discussions où chacun a son caractère, négociation, quelques escrocs à repérer, et un service après-vente douteux pour réclamer réparation.
 - **150 succès** à paliers, du bronze au platine, avec récompenses et douze défis secrets.
@@ -27,9 +28,11 @@
 |---|---|
 | ![La salle des machines à sous](images/salle.jpg) | ![Meute Royale, jokers collants](images/slot-niche.jpg) |
 | ![Sucre Fou, grappes et avalanches](images/slot-sucre.jpg) | ![Perles du Dragon, relances et jackpots](images/slot-dragon.jpg) |
+| ![Volcan, la lave monte](images/slot-volcan.jpg) | ![Duel au Saloon](images/slot-duel.jpg) |
 | ![Une boîte en carton et sa roulette de tickets](images/carton.jpg) | ![Une discussion au marché](images/discussion.jpg) |
-| ![Une machine à pince](images/pince.jpg) | ![Un ticket gagnant](images/scanner.jpg) |
-| ![La salle de jeux](images/jeux.jpg) | ![La roulette](images/roulette.jpg) |
-| ![Un ticket à gratter et la liste](images/tickets.jpg) | ![Le marché](images/marche.jpg) |
+| ![La Mouette en vol](images/mouette.jpg) | ![Une machine à pince](images/pince.jpg) |
+| ![Un ticket gagnant](images/scanner.jpg) | ![La salle de jeux](images/jeux.jpg) |
+| ![La roulette](images/roulette.jpg) | ![Un ticket à gratter et la liste](images/tickets.jpg) |
+| ![Le marché](images/marche.jpg) |
 
 Toutes les monnaies sont fictives : rien ne s'achète et rien ne se gagne en argent réel.
