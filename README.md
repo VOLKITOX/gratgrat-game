@@ -18,7 +18,7 @@
 - **Des boîtes en carton**, une par ticket débloqué : les rabats s'ouvrent et une roulette de tickets défile pour en offrir un.
 - **Quinze machines à sous** aux règles très différentes : lave qui monte, casse de vingt coffres, pièces qui fusionnent, grille qui pousse, duels de jokers... avec tours gratuits, achat du bonus et du super bonus, mise bonus, quitte ou double et trois cagnottes communes.
 - **La Mouette** : elle décolle vers l'espace et le multiplicateur grimpe. Deux mises à la fois, vols en continu, et il faut encaisser avant qu'elle plonge.
-- **Le salon entre amis**, jusqu'à huit joueurs avec un simple code : bourses en direct, fil des gains et des pertes, La Mouette sur le même vol pour tous, et visite du kiosque des autres.
+- **Un système d'amis** sans compte : chacun a son code, on s'ajoute une fois et les jeux se retrouvent tout seuls. Bourses en direct, fil des gains et des pertes, La Mouette sur le même vol pour tous, et visite du kiosque des autres.
 - **15 autres jeux** en 3D : roulette avec son tapis complet, blackjack avec mains séparées, loto, course de crabes...
 - **Cinq machines à pince** : une pince à trois doigts à diriger soi-même, 28 lots qui s'empilent et glissent pour de vrai, et une vitrine à compléter.
 - **La Bonne Mouette**, un marché de petites annonces entre joueurs simulés : profils, vraies discussions où chacun a son caractère, négociation, quelques escrocs à repérer, et un service après-vente douteux pour réclamer réparation.
@@ -34,6 +34,6 @@
 | ![La Mouette en vol](images/mouette.jpg) | ![Une machine à pince](images/pince.jpg) |
 | ![Un ticket gagnant](images/scanner.jpg) | ![La salle de jeux](images/jeux.jpg) |
 | ![La roulette](images/roulette.jpg) | ![Un ticket à gratter et la liste](images/tickets.jpg) |
-| ![Le marché](images/marche.jpg) | ![La Mouette à plusieurs, dans le salon](images/salon.jpg) |
+| ![Le marché](images/marche.jpg) | ![Les amis en ligne et leurs bourses](images/amis.jpg) |
 
 Toutes les monnaies sont fictives : rien ne s'achète et rien ne se gagne en argent réel.
