@@ -16,7 +16,7 @@
 - **18 tickets à gratter à la main**, débloqués au fil de la partie, avec 8 finitions, de la carte classique à l'or, l'obsidienne et le cosmos.
 - **Un scan dans la main** : un laser lit chaque ticket gagnant, bip, l’argent est versé. Les reçus sont archivés par session.
 - **Des boîtes en carton**, une par ticket débloqué : les rabats s'ouvrent et une roulette de tickets défile pour en offrir un.
-- **Quinze machines à sous** aux règles très différentes : lave qui monte, casse de vingt coffres, pièces qui fusionnent, grille qui pousse, duels de jokers... avec tours gratuits, achat du bonus et du super bonus, mise bonus, quitte ou double et trois cagnottes communes.
+- **Vingt-cinq machines à sous** aux règles très différentes : colonnes mystère qui descendent, bombes, symbole géant, rouleaux jumeaux, lave qui monte, casse de vingt coffres, pièces qui fusionnent, grille qui pousse, duels de jokers... avec tours gratuits, achat du bonus et du super bonus, mise bonus, quitte ou double et trois cagnottes communes.
 - **La Mouette** : elle décolle vers l'espace et le multiplicateur grimpe. Deux mises à la fois, vols en continu, et il faut encaisser avant qu'elle plonge.
 - **Un système d'amis** sans compte : chacun a son code, on s'ajoute une fois et les jeux se retrouvent tout seuls. Bourses en direct, fil des gains et des pertes, La Mouette sur le même vol pour tous, et visite du kiosque des autres.
 - **15 autres jeux** en 3D : roulette avec son tapis complet, blackjack avec mains séparées, loto, course de crabes...
@@ -31,6 +31,8 @@
 | ![La salle des machines à sous](images/salle.jpg) | ![Meute Royale, jokers collants](images/slot-niche.jpg) |
 | ![Sucre Fou, grappes et avalanches](images/slot-sucre.jpg) | ![Perles du Dragon, relances et jackpots](images/slot-dragon.jpg) |
 | ![Volcan, la lave monte](images/slot-volcan.jpg) | ![Duel au Saloon](images/slot-duel.jpg) |
+| ![Dents de Requin, colonnes mystère](images/slot-requin.jpg) | ![Yéti Géant](images/slot-yeti.jpg) |
+| ![Le Thé des Fous](images/slot-the.jpg) | ![Nains et Dynamite](images/slot-mine.jpg) |
 | ![Une boîte en carton et sa roulette de tickets](images/carton.jpg) | ![Une discussion au marché](images/discussion.jpg) |
 | ![La Mouette en vol](images/mouette.jpg) | ![Une machine à pince](images/pince.jpg) |
 | ![Un ticket gagnant](images/scanner.jpg) | ![La salle de jeux](images/jeux.jpg) |
