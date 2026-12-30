@@ -13,12 +13,12 @@
 ## Le jeu
 
 - **Un monde low-poly en orbite** derrière tout le jeu, et une musique d'ambiance composée en direct, différente dans chaque onglet.
-- **18 tickets à gratter à la main**, débloqués au fil de la partie, avec 8 finitions, de la carte classique à l'or, l'obsidienne et le cosmos.
+- **24 tickets à gratter à la main**, débloqués au fil de la partie, avec 8 finitions, de la carte classique à l'or, l'obsidienne et le cosmos.
 - **Un scan dans la main** : un laser lit chaque ticket gagnant, bip, l’argent est versé. Les reçus sont archivés par session.
 - **Des boîtes en carton**, une par ticket débloqué : les rabats s'ouvrent et une roulette de tickets défile pour en offrir un.
 - **Vingt-cinq machines à sous** aux règles très différentes : colonnes mystère qui descendent, bombes, symbole géant, rouleaux jumeaux, lave qui monte, casse de vingt coffres, pièces qui fusionnent, grille qui pousse, duels de jokers... avec tours gratuits, achat du bonus et du super bonus, mise bonus, quitte ou double et trois cagnottes communes.
 - **La Mouette** : elle décolle vers l'espace et le multiplicateur grimpe. Deux mises à la fois, vols en continu, et il faut encaisser avant qu'elle plonge.
-- **Un système d'amis** sans compte : chacun a son code, on s'ajoute une fois et les jeux se retrouvent tout seuls. Bourses en direct, fil des gains et des pertes, La Mouette sur le même vol pour tous, et visite du kiosque des autres.
+- **Un système d'amis** sans compte : chacun a son code, on s'ajoute une fois et les jeux se retrouvent tout seuls. Bourses en direct, fil des gains et des pertes, La Mouette sur le même vol pour tous, et visite en 3D du kiosque des autres.
 - **15 autres jeux** en 3D : roulette avec son tapis complet, blackjack avec mains séparées, loto, course de crabes...
 - **Cinq machines à pince** : une pince à trois doigts à diriger soi-même, 28 lots qui s'empilent et glissent pour de vrai, et une vitrine à compléter.
 - **La Bonne Mouette**, un marché de petites annonces entre joueurs simulés : profils, vraies discussions où chacun a son caractère, négociation, quelques escrocs à repérer, et un service après-vente douteux pour réclamer réparation.
@@ -40,6 +40,7 @@
 | ![Le marché](images/marche.jpg) | ![Les amis en ligne et leurs bourses](images/amis.jpg) |
 | ![L'historique des gains et des pertes](images/historique.jpg) | ![Les succès](images/succes.jpg) |
 | ![Casse du Siècle, un très grand ticket](images/ticket-siecle.jpg) | ![Le Grat Suprême](images/ticket-supreme.jpg) |
+| ![Le kiosque d'un ami, en 3D](images/visite.jpg) | ![Ses lots en vitrine](images/visite-lots.jpg) |
 | ![Une discussion en direct entre amis](images/chat.jpg) | ![Jardin Suspendu, la grille qui pousse](images/slot-jardin.jpg) |
 
 Toutes les monnaies sont fictives : rien ne s'achète et rien ne se gagne en argent réel.
