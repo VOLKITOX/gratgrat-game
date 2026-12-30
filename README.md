@@ -22,6 +22,7 @@
 - **15 autres jeux** en 3D : roulette avec son tapis complet, blackjack avec mains séparées, loto, course de crabes...
 - **Cinq machines à pince** : une pince à trois doigts à diriger soi-même, 28 lots qui s'empilent et glissent pour de vrai, et une vitrine à compléter.
 - **La Bonne Mouette**, un marché de petites annonces entre joueurs simulés : profils, vraies discussions où chacun a son caractère, négociation, quelques escrocs à repérer, et un service après-vente douteux pour réclamer réparation.
+- **Des défis entre amis**, de deux à six joueurs : chacun met la même somme, le gagnant prend tout. Discussions, groupes, envoi d'argent et de tickets.
 - **Un historique** de chaque gain et de chaque perte, jeu par jeu, que les amis peuvent consulter.
 - **150 succès** à paliers, du bronze au platine, avec récompenses et douze défis secrets.
 - **Un kiosque à faire grandir**, avec robots gratteurs, améliorations, album et huit monnaies frappées.
@@ -40,6 +41,7 @@
 | ![Le marché](images/marche.jpg) | ![Les amis en ligne et leurs bourses](images/amis.jpg) |
 | ![L'historique des gains et des pertes](images/historique.jpg) | ![Les succès](images/succes.jpg) |
 | ![Casse du Siècle, un très grand ticket](images/ticket-siecle.jpg) | ![Le Grat Suprême](images/ticket-supreme.jpg) |
+| ![Choisir un défi entre amis](images/defis.jpg) | ![Ticket contre ticket](images/defi.jpg) |
 | ![Le kiosque d'un ami, en 3D](images/visite.jpg) | ![Ses lots en vitrine](images/visite-lots.jpg) |
 | ![Une discussion en direct entre amis](images/chat.jpg) | ![Jardin Suspendu, la grille qui pousse](images/slot-jardin.jpg) |
 
