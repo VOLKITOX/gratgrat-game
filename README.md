@@ -39,6 +39,7 @@
 | ![La roulette](images/roulette.jpg) | ![Un ticket à gratter et la liste](images/tickets.jpg) |
 | ![Le marché](images/marche.jpg) | ![Les amis en ligne et leurs bourses](images/amis.jpg) |
 | ![L'historique des gains et des pertes](images/historique.jpg) | ![Les succès](images/succes.jpg) |
+| ![Casse du Siècle, un très grand ticket](images/ticket-siecle.jpg) | ![Le Grat Suprême](images/ticket-supreme.jpg) |
 | ![Une discussion en direct entre amis](images/chat.jpg) | ![Jardin Suspendu, la grille qui pousse](images/slot-jardin.jpg) |
 
 Toutes les monnaies sont fictives : rien ne s'achète et rien ne se gagne en argent réel.

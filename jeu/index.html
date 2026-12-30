@@ -491,7 +491,26 @@ const NEW=[
  {id:'mega',n:'Méga Jackpot',p:250000,need:3000000,w:840,h:600,mode:'mega',sym:'etoile',a:'#0e1016',b:'#d2a336',ink:'#050608',foil:['#ffe08a','#b8841f'],rule:'3 montants identiques : gain. 3 étoiles : le jackpot progressif',cells:grid(36,205,183,125,12,4,2,'m'),
   gen(m,t){const J=R()<.0015*winP(lv('luck'))/winP(0);const a=J?['J','J','J']:m?[m,m,m]:[],p=shuffle(PRIZE.flatMap(e=>e[0]===m&&!J?[]:[e[0],e[0]]));if(!J)for(let i=R()*3|0;i--;)a.push('J');while(a.length<8)a.push(p.pop());shuffle(a);const k=J?'J':m;return{q:a.map(v=>v==='J'?{s:'etoile'}:{a:Y(v,t)}),win:J?0:m?Y(m,t):0,jack:J,hit:k?a.map((v,i)=>v===k?i:-1).filter(i=>i>=0):[]}},pre(g,t,o){text(g,'Jackpot : '+fmt(S.jack),420,184,30,{c:'#ffc928',st:t.ink,sw:8,max:760})}}
 ];
-T.push(...NEW);T.sort((a,b)=>a.p-b.p);
+T.push(...NEW);
+// ── très grands tickets : plusieurs jeux sur la même feuille ──
+const XLG=(m,t)=>{const Z=t.xl,q=[],hit=[],opt=[1,2,3,5,10].filter(k=>m%k===0&&[1,2,3,5,10,50,500].includes(m/k)&&m),x=m?opt[wpkX(opt.map(k=>k>1?1/k:1.600))]:[1,1,1,2,2,3,5,10][R()*8|0],a=m/x,win=m?R()*Z.filter(z=>z.k!=='x').length|0:-1,ot=()=>pick([1,2,3,5,10,10,50,500]);let i=0,g=0;
+ for(const z of Z){if(z.k==='x')continue;const me=g++===win,b=i;if(z.k==='m'){const A=me?[a,a,a]:[],pool=shuffle([1,2,3,5,10,50,500,1,2,3,5,10,50,500].filter(v=>!me||v!==a));while(A.length<z.n){const v=pool.pop();if(v===undefined)break;A.push(v)}shuffle(A);A.forEach((v,j)=>{q.push({a:Y(v,t)});if(me&&v===a)hit.push(b+j)});i+=z.n}
+  else if(z.k==='n'){const N=shuffle(Array.from({length:49},(_,i)=>i+1)),w=N.splice(0,z.w),y=N.splice(0,z.n).map(n=>({num:n,a:Y(ot(),t)}));if(me){const l=R()*z.w|0,h=R()*z.n|0;y[h]={num:w[l],a:Y(a,t)};hit.push(b+l,b+z.w+h)}q.push(...w.map(n=>({num:n})),...y);i+=z.w+z.n}
+  else{const h=me?R()*z.n|0:-1;for(let j=0;j<z.n;j++)q.push(j===h?{s:t.sym,a:Y(a,t)}:{s:pick(t.lose)});if(me)hit.push(b+h);i+=z.n}}
+ return{q,win:m?Y(a,t):0,x,hit}},wpkX=w=>{let z=R()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++)if((z-=w[i])<0)return i;return w.length-1};
+const XLP=(g,t)=>t.lb.forEach(([s,x,y,al])=>text(g,s,x,y,24,{c:'#ffe7a0',f:800,al:al||'left'}));
+// trois mises en page de 1200 × 820
+const XA={xl:[{k:'n',w:3,n:12},{k:'m',n:9},{k:'x'}],lb:[['Gagnants',40,188],['Vos numéros',186,188],['Trois montants identiques',752,188]],cells:[...grid(40,210,124,150,13,1,3,'w'),...grid(186,210,124,150,13,4,3,'n'),...grid(752,210,129,106,11,3,3,'m'),{x:752,y:566,w:409,h:120,k:'x'}]},
+ XB=n=>({xl:[{k:'m',n:9},{k:'s',n:9},{k:'n',w:3,n:6},{k:'x'}],lb:[['Trois montants identiques',40,188],[n,430,188],['Gagnants, puis vos numéros',820,188]],cells:[...grid(40,210,108,116,11,3,3,'m'),...grid(430,210,108,116,11,3,3,'s'),...grid(820,210,108,90,11,3,1,'w'),...grid(820,316,108,132,11,3,2,'n'),{x:40,y:602,w:1115,h:86,k:'x'}]}),
+ XC=n=>({xl:[{k:'s',n:8},{k:'n',w:4,n:8},{k:'m',n:8},{k:'x'}],lb:[[n,40,186],['Gagnants',40,340],['Vos numéros',620,340],['Trois montants identiques',40,558]],cells:[...grid(40,204,129,112,12,8,1,'s'),...grid(40,358,129,170,12,4,1,'w'),...grid(620,358,127,79,12,4,2,'n'),...grid(40,574,102,114,10,8,1,'m'),{x:946,y:574,w:214,h:114,k:'x'}]});
+const XT=(id,n,p,sym,lose,a,b,ink,foil,L,rule)=>({id,n,p,need:p*12,w:1200,h:820,mode:'xl',sym,lose,a,b,ink,foil,rule,gen:XLG,pre:XLP,...L});
+T.push(XT('abysse','Trésor des Abysses',1e6,'s_kraken',['ancre','perle','crabe'],'#0b3f78','#46dbd6','#03182e',['#c8f6f0','#3d8fae'],XA,'Deux jeux et un multiplicateur : numéros gagnants et montants identiques'),
+ XT('chapit','Grand Cirque',5e6,'s_lion',['boule','etoile','cerise'],'#b81e3a','#ffc750','#46081a',['#fff0c4','#d8a03a'],XB('Trouvez le lion'),'Trois jeux et un multiplicateur : montants, lion caché, numéros'),
+ XT('erupt','Éruption',3e7,'s_volcan',['os','ancre','piece'],'#8a1c12','#ff9c30','#2c0708',['#ffd6a8','#c45a2a'],XC('Trouvez le démon'),'Trois jeux et un multiplicateur : démon caché, numéros, montants'),
+ XT('siecle','Casse du Siècle',2e8,'s_coffre',['bar','cloche','lampe'],'#1c2f66','#93b8f4','#080f28',['#e6ecf6','#8494b4'],XA,'Deux jeux et un multiplicateur : numéros gagnants et montants identiques'),
+ XT('cosmique','Invasion Cosmique',1.5e9,'s_ufo',['nova','etoile','lampe'],'#3c1a96','#ff86e4','#130634',['#d8fff0','#5ab8a0'],XB('Trouvez la soucoupe'),'Trois jeux et un multiplicateur : montants, soucoupe cachée, numéros'),
+ XT('supreme','Le Grat Suprême',1e10,'s_roi',['etoile','piece','sept'],'#15131c','#e0ad3a','#08070c',['#ffe9a0','#b8841f'],XC('Trouvez la couronne'),'Trois jeux et un multiplicateur : couronne cachée, numéros, montants'));
+T.sort((a,b)=>a.p-b.p);
 const COUNT=[[3,1],[4,2.5],[5,7],[6,30],[7,500]];
 const UP=[
  {id:'coin',n:'Pièce plus large',d:l=>`Gratte ${Math.round(18*l)} % plus large`,c:10,g:2.2,max:8},
@@ -572,6 +591,7 @@ Object.assign(SYM,{
  cloche(g){tri(g,ngon(8,.17,0,.72),'#b97a14');facet(g,[[-.85,.6],[-.6,.3],[-.5,-.3],[-.25,-.68],[.25,-.68],[.5,-.3],[.6,.3],[.85,.6]],'#f7bd38');facet(g,ngon(6,.14,0,-.76),'#e09a20');tri(g,[[-.85,.6],[.85,.6],[.78,.46],[-.78,.46]],'#d08c18')},
  bar(g){[-.56,0,.56].forEach(y=>{facet(g,[[-.92,y-.24],[.92,y-.24],[.92,y+.24],[-.92,y+.24]],'#262b40');g.save();g.scale(.01,.01);text(g,'BAR',0,y*100+1,44,{c:'#ffd766'});g.restore()})}
 });
+Object.assign(SYM,Object.fromEntries(['kraken','lion','volcan','coffre','ufo','roi'].map(k=>['s_'+k,g=>g.drawImage(CASINO.art(k),-1.180,-1.180,2.360,2.360)])));
 Object.assign(SYM,{
  crabe(g){[-1,1].forEach(k=>{for(let i=0;i<3;i++)tri(g,[[k*.4,.1+i*.14],[k*.95,.2+i*.26],[k*.9,.3+i*.26],[k*.4,.24+i*.14]],'#c23a26');tri(g,[[k*.3,-.25],[k*.36,-.25],[k*.34,-.62],[k*.26,-.62]],'#c23a26');facet(g,ngon(8,.13,k*.3,-.66),'#ffffff');tri(g,ngon(6,.06,k*.31,-.66),'#17181a');facet(g,[[k*.5,-.05],[k*.72,-.5],[k*1,-.6],[k*.86,-.35],[k*1,-.25],[k*.7,.05]],'#f0523a')});facet(g,[[-.62,.05],[-.35,-.3],[.35,-.3],[.62,.05],[.4,.45],[-.4,.45]],'#f0523a')},
  ballon(g){facet(g,ngon(12,.88),'#ffffff');tri(g,ngon(5,.32,0,0,-PI/2),'#17181a');for(let i=0;i<5;i++){const a=-PI/2+i*2*PI/5;tri(g,[[Math.cos(a-.22)*.84,Math.sin(a-.22)*.84],[Math.cos(a+.22)*.84,Math.sin(a+.22)*.84],[Math.cos(a+.13)*.62,Math.sin(a+.13)*.62],[Math.cos(a-.13)*.62,Math.sin(a-.13)*.62]],'#17181a')}},
@@ -634,7 +654,7 @@ const cut=(g,x,y,w,h,c)=>{g.beginPath();g.moveTo(x+c,y);g.lineTo(x+w-c,y);g.line
 const grd=(g,x0,y0,x1,y1,L)=>{const q=g.createLinearGradient(x0,y0,x1,y1);L.forEach((c,i)=>q.addColorStop(i/(L.length-1),c));return q};
 const hexa=(c,a)=>'rgba('+rgb(c)+','+a+')',GOLDS=['#fff3c4','#e9b445','#fff0b8','#b57a1c','#f7d673'];
 const path=(g,p)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath()};
-const LAND={trefle:'hill',des:'hill',mouette:'wave',morpion:'peak',pirate:'dune',sept:'peak',bj:'hill',dragon:'peak',bingo:'wave',lagon:'wave',nova:'peak',mots:'wave',poker:'city',prisme:'peak',phare:'wave',code:'city',vie:'dune',mega:'city'};
+const LAND={abysse:'wave',chapit:'dune',erupt:'peak',siecle:'city',cosmique:'peak',supreme:'city',trefle:'hill',des:'hill',mouette:'wave',morpion:'peak',pirate:'dune',sept:'peak',bj:'hill',dragon:'peak',bingo:'wave',lagon:'wave',nova:'peak',mots:'wave',poker:'city',prisme:'peak',phare:'wave',code:'city',vie:'dune',mega:'city'};
 // un relief : des colonnes facettées, éclairées côté soleil
 function ridge(g,W,H,y0,amp,n,col,kind,sd){let s=sd;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,P=[];for(let i=0;i<=n;i++){const u=i/n,k=kind==='peak'?(i%2?1:.25+rnd()*.3)*(.6+rnd()*.5):kind==='wave'?.5+.5*Math.sin(u*PI*5+sd):kind==='dune'?Math.pow(.5+.5*Math.sin(u*PI*2.6+sd),1.6):.5+.5*Math.sin(u*PI*3.1+sd)+rnd()*.12;P.push([i*W/n+(i%n?(rnd()-.5)*W/n*.35:0),y0-k*amp])}
  if(kind==='city'){for(let x=-10;x<W;){const w=26+rnd()*46,h=amp*(.35+rnd()*.95);tri(g,[[x,y0-h],[x+w*.6,y0-h],[x,H]],shade(col,.1));g.fillStyle=shade(col,.1);g.fillRect(x,y0-h,w*.6,H);g.fillStyle=shade(col,-.16);g.fillRect(x+w*.6,y0-h,w*.4,H);g.fillStyle='rgba(255,226,150,.55)';for(let y=y0-h+12;y<y0+60;y+=15)for(let a=x+6;a<x+w*.6-7;a+=11)if(rnd()<.38)g.fillRect(a,y,5,7);x+=w}return}
@@ -659,13 +679,13 @@ function printed(t){ // fond imprimé, commun à tous les exemplaires
  const hz=L?172:262;[[.72,-24,.8],[.42,18,.7],[.12,66,.55]].forEach(([m,d,k],i)=>ridge(g,W,H,hz+d,(L?74:92)*k*(kd==='wave'?.45:1),kd==='wave'?14+i*2:kd==='peak'?10+i*2:9,mixc(t.a,t.b,m),kd,sd+i*131));
  {const q=grd(g,0,hz-20,0,H,[hexa(t.ink,0),hexa(t.ink,.25),hexa(t.ink,.7)]);g.fillStyle=q;g.fillRect(0,hz-20,W,H)}
  // panneau de jeu : verre sombre taillé, liseré doré
- const ys=t.cells.filter(q=>!(L&&q.k==='x')).map(q=>q.y),lab=t.lab||t.lab2||t.id==='bj'||t.id==='mega',py=Math.min(...ys)-(lab?41:L?15:16),px0=L?18:24,pb=fy-6;
+ const ys=t.cells.filter(q=>!(L&&q.k==='x')).map(q=>q.y),lab=t.lab||t.lab2||t.xl||t.id==='bj'||t.id==='mega',py=Math.min(...ys)-(lab?41:L?15:16),px0=L?18:24,pb=fy-6;
  g.save();g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=26;g.shadowOffsetY=10;cut(g,px0,py,W-px0*2,pb-py,26);g.fillStyle=hexa(mixc(t.ink,'#000000',.12),.9);g.fill();g.restore();
  g.save();cut(g,px0,py,W-px0*2,pb-py,26);g.clip();g.globalAlpha=.16;const mm=canv(W/2,H/2);mesh(mm.getContext('2d'),W/2,H/2,t.a,mixc(t.b,'#ffffff',.3),8,sd+5);g.drawImage(mm,0,0,W,H);g.restore();
  g.strokeStyle=grd(g,0,py,W,pb,GOLDS);g.lineWidth=3;cut(g,px0+1.5,py+1.5,W-px0*2-3,pb-py-3,25);g.stroke();g.strokeStyle='rgba(255,255,255,.16)';g.lineWidth=1.2;cut(g,px0+7,py+7,W-px0*2-14,pb-py-14,22);g.stroke();
  // emblème, titre, prix
- if(L){emblem(g,t.sym,112,88,82);title(g,t.n,206,90,84,t,{al:'left',max:t.mult?420:462})}else{emblem(g,t.sym,300,100,88);title(g,t.n,300,t.id==='trefle'?258:222,t.id==='trefle'?88:78,t,{max:520})}
- if(!L||!t.mult)seal(g,L?756:520,84,t);
+ if(L){emblem(g,t.sym,112,88,82);title(g,t.n,206,90,t.xl?104:84,t,{al:'left',max:t.xl?800:t.mult?420:462})}else{emblem(g,t.sym,300,100,88);title(g,t.n,300,t.id==='trefle'?258:222,t.id==='trefle'?88:78,t,{max:520})}
+ if(!L||!t.mult)seal(g,t.xl?1098:L?756:520,84,t);
  if(t.lab){const w=t.cells[0],n=t.cells.find(q=>q.k==='n'),o={c:'#ffe7a0',f:800};text(g,'Gagnants',w.x+w.w/2,186,23,o);text(g,'Vos numéros',n.x+4,186,23,{...o,al:'left'});if(t.mult)text(g,fmt(t.p)+' '+U(t.p),796,186,23,{...o,al:'right'})}
  // cases : papier ivoire guilloché, creusé
  for(const q of t.cells){g.fillStyle='rgba(0,0,0,.4)';shape(g,t,q,5);g.fill();g.save();shape(g,t,q);g.clip();const au='xwbvg'.includes(q.k);g.fillStyle=grd(g,0,q.y,0,q.y+q.h,au?['#ffe08c','#fff0bd','#ffe6a0']:['#f4ead2','#fffdf6','#fbf4e2']);g.fillRect(q.x,q.y,q.w,q.h);g.strokeStyle=hexa(t.a,.1);g.lineWidth=1.3;const x=q.x+q.w/2,y=q.y+q.h/2;for(let i=0;i<9;i++){g.beginPath();g.ellipse(x,y,q.w*.62,q.h*.2,i*PI/9,0,7);g.stroke()}g.fillStyle=grd(g,0,q.y,0,q.y+16,['rgba(40,20,0,.32)','rgba(40,20,0,0)']);g.fillRect(q.x,q.y,q.w,16);g.restore();g.strokeStyle=grd(g,q.x,q.y,q.x+q.w,q.y+q.h,GOLDS);g.lineWidth=2.2;shape(g,t,q,1.5);g.stroke()}
@@ -680,7 +700,7 @@ function printed(t){ // fond imprimé, commun à tous les exemplaires
 const px=(t,m)=>Math.max(1,Math.round(t.p*m*gainX()/(t.min?RAR[t.min].x:1)));
 function roll(t){ // le résultat est tiré d'abord, puis réparti sur les cases
  let m=0,k=winP(lv('luck'))/winP(0)*(1+.95*deb()),r=R();if(S.first){m=3}else for(const[a,p]of PRIZE){if((r-=p*k)<0){m=a;break}}
- if(t.gen){const o=t.gen(m,t);o.x=1;return o}
+ if(t.gen){const o=t.gen(m,t);o.x=o.x||1;return o}
  const q=t.cells.filter(c=>c.k!=='x').map(()=>null),others=PRIZE.map(p=>p[0]).filter(x=>x!==m);let win=0;
  const out={q,win:0,x:1,hit:[]};
  if(t.mult)out.x=(r=R())<.86?1:r<.96?2:r<.99?3:5;
@@ -1421,12 +1441,12 @@ function backTx(t){const id=t.id+S.skin+gainX(),o=backs.find(b=>b.id===id);if(o)
  const head=(s,x,y,w)=>{g.fillStyle=INK;g.fillRect(x,y,w,23);tx(s,x+8,y+16.8,14.5,800,'left','#fbfaf5');return y+23};
  // tableau des lots
  const R0=lots(t),lag=t.mode==='lagon',vie=t.mode==='vie',nm=R0.some(r=>r[2]);
- const table=(x,y,w,rh)=>{y=head(lag?'CAGNOTTE':'TABLEAU DES LOTS',x,y,w);const cs=nm?[.02,.62,.98]:[.03,0,.97];tx(lag?'Perles trouvées':nm?'Combinaison':'Nombre de lots',x+w*cs[0]+4,y+14.5,11.5,700);if(nm)tx('Lots',x+w*cs[1],y+14.5,11.5,700,'right');tx(vie?'Rente à vie':'Gain, en '+U(2),x+w*cs[2]-3,y+14.5,11.5,700,'right');y+=19;R0.forEach((r,i)=>{if(!(i%2)){g.fillStyle=hexa(t.a,.13);g.fillRect(x,y,w,rh)}const b=y+rh*.72,z=Math.min(16.5,rh*.72);if(nm){tx(r[2]||'3 étoiles',x+w*cs[0]+4,b,z,700,'left',INK,w*.4);tx(r[0],x+w*cs[1],b,z,600,'right')}else tx(r[0],x+w*cs[0]+4,b,z,600);tx(r[1],x+w*cs[2]-3,b,z,800,'right',INK,w*.42);y+=rh});g.strokeStyle=INK;g.lineWidth=1.3;g.strokeRect(x,y-rh*R0.length-19-23,w,rh*R0.length+42);
+ const table=(x,y,w,rh)=>{y=head(lag?'CAGNOTTE':'TABLEAU DES LOTS',x,y,w);const cs=nm?[.02,.62,.98]:[.03,0,.97];tx(lag?'Perles trouvées':nm?'Combinaison':'Nombre de lots',x+w*cs[0]+4,y+14.5,11.5,700);if(nm)tx('Lots',x+w*cs[1],y+14.5,11.5,700,'right');tx(vie?'Rente à vie':'Gain, en '+U(2),x+w*cs[2]-3,y+14.5,11.5,700,'right');y+=19;R0.forEach((r,i)=>{if(!(i%2)){g.fillStyle=hexa(t.a,.13);g.fillRect(x,y,w,rh)}const b=y+rh*.72,z=Math.min(t.xl?25:16.5,rh*.72);if(nm){tx(r[2]||'3 étoiles',x+w*cs[0]+4,b,z,700,'left',INK,w*.4);tx(r[0],x+w*cs[1],b,z,600,'right')}else tx(r[0],x+w*cs[0]+4,b,z,600);tx(r[1],x+w*cs[2]-3,b,z,800,'right',INK,w*.42);y+=rh});g.strokeStyle=INK;g.lineWidth=1.3;g.strokeRect(x,y-rh*R0.length-19-23,w,rh*R0.length+42);
   return y+para(lag?'Neuf perles et trois requins par ticket. Un requin annule la cagnotte.':(t.mult?'Gains avant multiplicateur. ':'')+'Lots pour 1 000 000 de tickets, sans les améliorations de l’atelier.',x,y+4,10.5,600,w)+6};
- const rules=(x,y,w,h)=>{y=head('RÈGLE DU JEU',x,y,w)+9;const lay=(f,d)=>{let v=y;v+=para(q.but,x,v,f*1.12,800,w,1.2,d)+f*.42;q.how.forEach((s,i)=>{if(d){g.fillStyle=INK;g.beginPath();g.arc(x+f*.62,v+f*.6,f*.62,0,7);g.fill();tx(String(i+1),x+f*.62,v+f*.88,f*.8,800,'center','#fbfaf5')}v+=Math.max(f*1.35,para(s,x+f*1.62,v,f,600,w-f*1.62,1.2,d))+f*.36});if(q.tip)v+=para(q.tip,x,v+f*.1,f*.84,700,w,1.2,d)+f*.1;return v};let f=L?21:23;while(f>11&&lay(f,0)>y+h-32)f-=.5;return lay(f,1)};
+ const rules=(x,y,w,h)=>{y=head('RÈGLE DU JEU',x,y,w)+9;const lay=(f,d)=>{let v=y;v+=para(q.but,x,v,f*1.12,800,w,1.2,d)+f*.42;q.how.forEach((s,i)=>{if(d){g.fillStyle=INK;g.beginPath();g.arc(x+f*.62,v+f*.6,f*.62,0,7);g.fill();tx(String(i+1),x+f*.62,v+f*.88,f*.8,800,'center','#fbfaf5')}v+=Math.max(f*1.35,para(s,x+f*1.62,v,f,600,w-f*1.62,1.2,d))+f*.36});if(q.tip)v+=para(q.tip,x,v+f*.1,f*.84,700,w,1.2,d)+f*.1;return v};let f=t.xl?31:L?21:23;while(f>11&&lay(f,0)>y+h-32)f-=.5;return lay(f,1)};
  const legal='Ticket nul s’il est déchiré, recollé ou illisible. Tout ticket gagnant se présente au scanner du kiosque, qui verse le gain et remet un reçu. Les finitions Brillante, Argent, Holo, Or, Prismatique, Obsidienne et Cosmos multiplient le gain. Monnaies fictives : ce ticket n’a aucune valeur et ne s’achète pas avec de l’argent réel.';
  const winner=(x,y,w,h)=>{g.strokeStyle=INK;g.lineWidth=1.3;g.strokeRect(x,y,w,h);g.fillStyle=INK;g.save();g.translate(x+12,y+h/2);g.rotate(-PI/2);tx('GAGNANT',0,4,11,800,'center');g.restore();g.fillRect(x+20,y,1.3,h);['Nom','Adresse','Signature'].forEach((s,i)=>{const v=y+h*(i+1)/3-6;tx(s,x+28,v,12,700);g.strokeStyle=hexa(INK,.6);g.lineWidth=1;g.setLineDash([1.5,3]);g.beginPath();g.moveTo(x+28+(i===2?60:i?54:34),v+1);g.lineTo(x+w-10,v+1);g.stroke();g.setLineDash([])})};
- if(L){const lw=W*.56-P,x2=P+lw+20,rw=W-P-x2;let y=rules(P,y0,lw,yb-y0-62);para(legal,P,yb-54,9.6,600,lw,1.16);table(x2,y0,rw,Math.min(27,(yb-y0-42-34)/R0.length))}
+ if(L){const lw=W*.56-P,x2=P+lw+20,rw=W-P-x2;let y=rules(P,y0,lw,yb-y0-62);para(legal,P,yb-54,9.6,600,lw,1.16);table(x2,y0,rw,Math.min(t.xl?46:27,(yb-y0-42-34)/R0.length))}
  else{const lw=(W-P*2-18)*.5,rr=Math.min(25,152/R0.length),th=Math.max(R0.length*rr+42+34,190);rules(P,y0,W-P*2,yb-y0-th-10);const y=yb-th-4;table(P,y,lw,rr);const x=P+lw+18;winner(x,y,lw,88);para(legal,x,y+96,9.8,600,lw,1.16)}
  // pied : talon, code-barres, matrice, numéro imprimé au jet d’encre
  g.strokeStyle=hexa(INK,.7);g.lineWidth=1.2;g.setLineDash([5,4]);g.beginPath();g.moveTo(0,yb);g.lineTo(W,yb);g.stroke();g.setLineDash([]);
@@ -1664,6 +1684,7 @@ function menuTick(dt,t){for(const g of[cardG,flip,...Object.values(GR),shC,shF,c
  cam.position.set(0,2.9,7.2);cam.lookAt(0,1.8,0);coinP.visible=parts.visible=false;POST.render(scene,cam)}
 /* nouveautés : ajouter la version la plus récente en haut de la liste */
 const NOTES=[
+ {v:'7.2',d:'30 décembre 2026',n:'Grand format',l:[['Ajout','Six très grands tickets, de 1 M à 10 Md : Trésor des Abysses, Grand Cirque, Éruption, Casse du Siècle, Invasion Cosmique et Le Grat Suprême.'],['Ajout','Chacun réunit deux ou trois jeux sur la même feuille, avec 25 à 28 cases et un multiplicateur jusqu’à ×10.'],['Info','Le premier lot du Grat Suprême est à 5 Bn, avant finitions.']]},
  {v:'7.1',d:'30 décembre 2026',n:'La bande',l:[['Ajout','Des groupes de discussion : un nom, une image, les membres de votre choix. On peut en ajouter, renommer le groupe ou le quitter.'],['Ajout','Quarante-deux emojis dessinés dans le style du jeu. Ceux tapés au clavier sont remplacés tout seuls par ceux du jeu.'],['Ajout','Envoyez de l’argent à un ami, ou demandez-lui une somme, avec la pièce à côté du message.']]},
  {v:'7.0',d:'30 décembre 2026',n:'Vingt-cinq machines',l:[['Ajout','Dix nouvelles machines au casino : Dents de Requin, Trésor Maudit, Le Thé des Fous, Invasion Gluante, Nains et Dynamite, Fièvre Disco, Yéti Géant, Ombre du Ninja, Temple Perdu et Grand Chapiteau.'],['Ajout','De nouvelles mécaniques : colonnes mystère qui descendent, bombes, symbole géant, rouleaux jumeaux, soucoupe à charger, échelle de multiplicateurs, kraken qui ramasse les pièces, grande roue.'],['Info','Chaque machine a été simulée sur un million de tours : elle rend en moyenne environ 95 % des mises.']]},
  {v:'6.6',d:'30 décembre 2026',n:'Pinces honnêtes',l:[['Correctif','Pinces : un lot qui tombe dans le trou est toujours gagné, même s’il roule dedans après coup ou s’il s’y coince.'],['Refonte','Pinces : fini la mise en pourcentage de la bourse. Un essai coûte un jeton de bronze, d’argent ou d’or, à prix fixe, et chaque lot affiche sa valeur en grats.'],['Ajout','Pinces : après cinq essais ratés de suite, la pince se renforce et ne lâche plus les lots courants.']]},
@@ -1734,6 +1755,7 @@ function GUIDE(){const th=t=>big=>{if(!big)return thumb(t);const c=canv(t.w/1.6|
  phare:['Allumer le phare étage par étage.',['Commencez par l’étage 1, tout en bas.','Tant que la lampe est allumée, vous montez.','La première vague vous arrête : vous gagnez le montant du dernier étage allumé.'],'Les lampes au-dessus d’une vague ne comptent pas.'],
  code:['Ouvrir le coffre qui porte votre code.',['Grattez votre code à trois chiffres.','Comparez-le aux codes des quatre coffres.','Un code identique, dans le même ordre, rapporte le contenu du coffre.']],
  vie:['Gagner une rente permanente.',['Grattez les neuf cases.','Trois rentes identiques et la somme tombe chaque seconde.','Elle s’ajoute à vos revenus jusqu’à la vente du kiosque.'],'Comptez en moyenne deux heures pour récupérer le prix du ticket.'],
+ ...Object.fromEntries(T.filter(t=>t.xl).map(t=>[t.id,['Plusieurs jeux sur un seul grand ticket.',['Trois montants identiques rapportent ce montant.','Un de vos numéros est gagnant : vous gagnez la somme inscrite dessous.',...(t.xl.some(z=>z.k==='s')?['L’emblème du ticket caché parmi les symboles rapporte la somme inscrite dessous.']:[]),'La case Bonus multiplie le gain, jusqu’à ×10.']]])),
  mega:['Trois montants, ou trois étoiles.',['Grattez les huit cases.','Trois montants identiques rapportent ce montant.','Trois étoiles rapportent tout le jackpot progressif.'],'Le jackpot grossit à chaque ticket acheté et à chaque mise.']};
  const L=T.map(t=>({id:t.id,cat:'Tickets à gratter',n:t.n,pic:th(t),but:G[t.id][0],how:G[t.id][1],tab:t.id==='lagon'?[1,2,3,4,5,6,7,8,9].map(k=>[k+(k>1?' perles':' perle'),'×'+String(LAG(k)).replace('.',',')]):[['Prix',fmt(t.p)+' '+U(t.p)],['Se débloque à',t.need?fmt(t.need)+' gagnés':'dès le début']],tip:G[t.id][2]||base}));
  const g=(cat,id,n,pic,but,how,tab,tip)=>L.push({cat,id,n,pic,but,how,tab,tip});
@@ -1923,7 +1945,7 @@ function clPick(id){if(busy||id===clOn){if(busy)toast('Finissez la partie en cou
 const clFull=()=>{const M=CLP.M,n=M.L.reduce((a,l)=>a+l[4],0);return M.id==='gea'?CLP.L.length>=n:CLP.L.length>=n*.72&&!M.L.some(l=>l[6]>2&&!CLP.L.some(i=>i.k===l[0]))};
 const CLK=[['Bronze',1],['Argent',10],['Or',100]],CLF={pel:1,bon:.5,cap:1,bij:3,gea:2},clNice=v=>{const e=10**Math.floor(Math.log10(v)),m=v/e;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*e},clTk=()=>{const k=clS().k|0;return k>0&&k<3?k:0};
 // prix d’un essai : il suit le plus gros ticket débloqué, jamais la bourse
-const clPr=(m=clM(),k=clTk())=>Math.max(1,Math.round(clNice(Math.max(...T.filter(open).map(t=>t.p)))*CLF[m.id]*CLK[k][1]));
+const clPr=(m=clM(),k=clTk())=>Math.max(1,Math.round(clNice(Math.max(...T.filter(t=>open(t)&&!t.xl).map(t=>t.p),...T.filter(t=>t.xl&&S.run>=t.need*8).map(t=>t.p)))*CLF[m.id]*CLK[k][1]));
 function clGo(){const s=clPr();if(busy)return;if(S.pend)cash();if(S.m<s){toast('Il faut '+fmt(s)+' '+U(s)+' pour un essai.');return}evG(mode);S.st.ta=0;S.m-=s;S.jack+=s*.01;busy=true;clw=null;clLS=s;GR.claw.sh.visible=false;CLP.start((clS().f|0)>=5);cl={s,st:'aim',t:0,left:CLT};clMs=0;snd('chip');snd('clack',.6);acts();panel()}
 function clStop(){if(!cl||cl.st!=='aim'||cl.t<.3)return;cl.st='run';CLP.a.gx=undefined;CLP.descend();acts()}
 let clLQ=[],clLT=0,clLS=0;CLP.on((e,it,v)=>{if(e==='late'){if(clOn&&clLS&&performance.now()-clLT<20e3){clLQ.push(it.k);snd('chute');return 1}return 0}if(mode!=='claw')return;const n=performance.now();if(e==='hit'){if(n-clH<34)return;clH=n;const k=Math.min(1,v/3.2);snd(CLP.M.g==='plush'?'plush':CLP.M.g==='gem'?'gem':'caps',k,it.r);return}
@@ -2688,7 +2710,7 @@ const EMO=(()=>{const L=ply,fa=(f,c='#ffc531')=>g=>{gl(g,ply(reg(11,46,50,50)),c
  cadeau:g=>{gl(g,L([[12,40],[88,40],[84,94],[16,94]]),'#e0304a',{y0:38,y1:94});gl(g,L([[6,28],[94,28],[94,44],[6,44]]),'#f04a5e',{y0:26,y1:46});gl(g,L([[42,28],[58,28],[58,94],[42,94]]),GOLD,{y0:26,y1:94});mir(g,q=>gl(q,L([[50,28],[40,8],[22,4],[16,18],[30,28]]),GOLD,{y0:2,y1:30}))},
  crane:g=>{gl(g,L([[50,6],[78,14],[92,40],[84,64],[70,72],[70,92],[30,92],[30,72],[16,64],[8,40],[22,14]]),'#eef0f6',{y0:6,y1:94});mir(g,q=>gl(q,ply(reg(7,11,33,46)),'#2a2440',{ln:0}));fl(g,L([[50,56],[57,68],[43,68]]),'#2a2440');ln(g,'M42 80L42 92M50 80L50 92M58 80L58 92','#8a90a8',3)}
 }})(),emoC={},emo=c=>EMO[c]?emoC[c]||(emoC[c]=LPS(mFn(EMO[c]),112,'emo'+c).toDataURL()):'',emoL=Object.keys(EMO);
-return{emo,emoL,pic,render,step,press,leave,home,info:()=>k&&showInfo(!info),dbl,menu,get ov(){return ov},set turbo(v){turbo=v},get k(){return k},get run(){return run},get V(){return V},open:openS,spin,set force(v){skip=v},SM,SLT,slRun};
+const artC={},art1={kraken:S2.kraken,lion:S2.lion,volcan:VOLC[0],coffre:safeD,ufo:S2.ufo,roi:crown};return{art:k=>artC[k]||(artC[k]=LPS(mFn(art1[k]),464,'art'+k)),emo,emoL,pic,render,step,press,leave,home,info:()=>k&&showInfo(!info),dbl,menu,get ov(){return ov},set turbo(v){turbo=v},get k(){return k},get run(){return run},get V(){return V},open:openS,spin,set force(v){skip=v},SM,SLT,slRun};
 })();
 /* ═════════ Amis : un code par joueur, les jeux se retrouvent seuls, sans compte ═════════ */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),SG={tickets:'Gratte des tickets',atelier:'À l’atelier',album:'Regarde son album',marche:'Au marché',recus:'Trie ses reçus',succes:'Compte ses succès',salon:'Regarde ses amis'},GN={wheel:'Grande roue',slot:'Bandit manchot',roul:'Roulette',sport:'Paris sportifs',loto:'Loto'};
