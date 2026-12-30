@@ -22,6 +22,7 @@
 - **15 autres jeux** en 3D : roulette avec son tapis complet, blackjack avec mains séparées, loto, course de crabes...
 - **Cinq machines à pince** : une pince à trois doigts à diriger soi-même, 28 lots qui s'empilent et glissent pour de vrai, et une vitrine à compléter.
 - **La Bonne Mouette**, un marché de petites annonces entre joueurs simulés : profils, vraies discussions où chacun a son caractère, négociation, quelques escrocs à repérer, et un service après-vente douteux pour réclamer réparation.
+- **Un historique** de chaque gain et de chaque perte, jeu par jeu, que les amis peuvent consulter.
 - **150 succès** à paliers, du bronze au platine, avec récompenses et douze défis secrets.
 - **Un kiosque à faire grandir**, avec robots gratteurs, améliorations, album et huit monnaies frappées.
 
@@ -35,5 +36,6 @@
 | ![Un ticket gagnant](images/scanner.jpg) | ![La salle de jeux](images/jeux.jpg) |
 | ![La roulette](images/roulette.jpg) | ![Un ticket à gratter et la liste](images/tickets.jpg) |
 | ![Le marché](images/marche.jpg) | ![Les amis en ligne et leurs bourses](images/amis.jpg) |
+| ![L'historique des gains et des pertes](images/historique.jpg) | ![Les succès](images/succes.jpg) |
 
 Toutes les monnaies sont fictives : rien ne s'achète et rien ne se gagne en argent réel.
