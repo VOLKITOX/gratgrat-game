@@ -7,7 +7,7 @@ fs.rmSync(but, { recursive: true, force: true }); fs.mkdirSync(but, { recursive:
 const une = (s, re, par) => { if ((s.match(re) || []).length !== 1) throw new Error('Repère introuvable : ' + re); return s.replace(re, par); };
 let h = fs.readFileSync('jeu/index.html', 'utf8');
 h = une(h, /<style>@font-face\{[^<]*<\/style>\n/g, ''); // polices intégrées : l'app a ses propres fichiers
-h = une(h, /<link rel="stylesheet" href="https:\/\/fonts[^>]*>/g, `<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';font-src 'self';img-src 'self' data: blob:">\n<link rel="stylesheet" href="fonts.css">`);
+h = une(h, /<link rel="stylesheet" href="https:\/\/fonts[^>]*>/g, `<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';font-src 'self';img-src 'self' data: blob:;connect-src wss://0.peerjs.com https://0.peerjs.com">\n<link rel="stylesheet" href="fonts.css">`);
 h = une(h, /https:\/\/cdn\.jsdelivr\.net\/npm\/three@[^"]*/g, 'three.min.js');
 fs.writeFileSync(path.join(but, 'index.html'), h);
 fs.copyFileSync(`${nm}/three/build/three.min.js`, `${but}/three.min.js`);
